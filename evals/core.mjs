@@ -40,7 +40,7 @@ export function load(root){
  const references=[...j(root,'evals/references/legacy.v1.json').references,...rows(root,'evals/references/records')];
  const legacy=j(root,'evals/results/legacy.v1.json').observations;
  const regressions=[...j(root,'evals/regressions/legacy.v1.json').regressions,...rows(root,'evals/regressions/records')];
- return {root,rubrics,datasets,references,legacy,regressions,trials:rows(root,'evals/results/trials'),reviews:rows(root,'evals/results/reviews')};
+ return {root,rubrics,datasets,references,legacy,regressions,retests:rows(root,'evals/regressions/retests'),trials:rows(root,'evals/results/trials'),reviews:rows(root,'evals/results/reviews')};
 }
 function getCase(db,t){const dataset=db.datasets.get(t.dataset);ok(dataset,'Unknown dataset '+t.dataset);const c=dataset.cases.find(x=>x.id===t.case_id);ok(c,'Unknown case '+t.case_id);ok(c.rubric===t.rubric,'Trial rubric must match case');const rubric=db.rubrics.get(t.rubric);ok(rubric,'Unknown rubric');return {c,rubric};}
 export function applicable(c,criterion,trial){
@@ -180,21 +180,28 @@ export function validate(db,{pinned=true}={}){
   if(r.supersedes_review_id!==null){const prior=reviews.get(r.supersedes_review_id);ok(prior&&prior.trial_id===r.trial_id&&prior.evaluator.type===r.evaluator.type&&prior.evaluator.id===r.evaluator.id&&Date.parse(prior.created_at)<Date.parse(r.created_at),'Invalid review supersession '+r.id);}
  }
  for(const ref of db.references.filter(x=>x.trial_id!==undefined)){
-  checkFields(ref,['schema_version','id','case_id','kind','trial_id','review_id','note'],'new reference');
-  ok(ref.schema_version===1&&one(ref.kind,['approved_direction','quality_approved','rejected','candidate'])&&str(ref.note),'Invalid reference '+ref.id);
+  checkFields(ref,['schema_version','id','case_id','kind','trial_id','review_id','note','created_at'],'new reference');
+  ok(ref.schema_version===1&&one(ref.kind,['approved_direction','quality_approved','rejected','candidate'])&&str(ref.note)&&iso(ref.created_at),'Invalid reference '+ref.id);
   const t=trials.get(ref.trial_id),r=reviews.get(ref.review_id);
-  ok(t&&t.case_id===ref.case_id&&r&&r.trial_id===t.id,'Reference has no matching trial/review '+ref.id);
+  ok(t&&t.case_id===ref.case_id&&r&&r.trial_id===t.id&&Date.parse(r.created_at)<=Date.parse(ref.created_at),'Reference has no matching trial/review '+ref.id);
   if(ref.kind==='approved_direction')ok(r.evaluator.type==='human'&&r.decision==='ACCEPT_DIRECTION','Direction reference requires explicit human acceptance');
-  if(ref.kind==='quality_approved')ok(r.evaluator.type==='human'&&r.decision==='APPROVE_QUALITY'&&verdict(db,t).approval==='QUALITY_APPROVED','Quality reference requires full current gate');
+  if(ref.kind==='quality_approved')ok(r.evaluator.type==='human'&&r.decision==='APPROVE_QUALITY'&&verdict({...db,reviews:db.reviews.filter(x=>Date.parse(x.created_at)<=Date.parse(ref.created_at))},t).approval==='QUALITY_APPROVED','Quality reference requires full current gate');
   if(ref.kind==='rejected')ok(r.decision==='REJECT'||r.checks.some(x=>x.status==='REJECT'),'Rejected reference requires recorded rejection');
  }
  for(const r of db.regressions.filter(x=>x.trial_ids!==undefined)){
   checkFields(r,['schema_version','id','reference_ids','case_ids','checks','prevention','code_coverage','visual_retest','trial_ids','review_ids'],'new regression');
-  ok(r.schema_version===1&&str(r.prevention)&&Array.isArray(r.trial_ids)&&r.trial_ids.length>0&&Array.isArray(r.review_ids)&&one(r.visual_retest,['PENDING','PASS','REJECT','UNVERIFIED']),'Invalid regression '+r.id);
+  ok(r.schema_version===1&&str(r.prevention)&&Array.isArray(r.trial_ids)&&r.trial_ids.length>0&&Array.isArray(r.review_ids)&&r.visual_retest==='PENDING','Invalid regression '+r.id);
   ok(r.trial_ids.every(x=>trials.has(x))&&r.review_ids.every(x=>reviews.has(x)&&r.trial_ids.includes(reviews.get(x).trial_id)),'Unknown regression trial/review');
   ok(r.trial_ids.some(x=>trials.get(x).input.fidelity==='PROMPT_DRIFT'||trials.get(x).outcome.status==='generation_failed')||r.review_ids.some(x=>reviews.get(x).checks.some(y=>y.status==='REJECT')),'Regression requires observed failure');
  }
- return {datasets:db.datasets.size,cases:[...db.datasets.values()].reduce((n,d)=>n+d.cases.length,0),rubrics:db.rubrics.size,references:refs.size,historical_observations:old.size,regressions:db.regressions.length,trials:trials.size,reviews:reviews.size};
+ for(const retest of unique(db.retests??[],'regression retest').values()){
+  checkFields(retest,['schema_version','id','regression_id','trial_id','review_ids','created_at'],'regression retest');
+  const reg=db.regressions.find(x=>x.id===retest.regression_id),t=trials.get(retest.trial_id);
+  ok(retest.schema_version===1&&reg&&t&&reg.case_ids.includes(t.case_id)&&iso(retest.created_at)&&Date.parse(retest.created_at)>=Date.parse(t.created_at),'Invalid regression retest '+retest.id);
+  ok(Array.isArray(retest.review_ids)&&retest.review_ids.length>0&&new Set(retest.review_ids).size===retest.review_ids.length&&retest.review_ids.every(x=>reviews.has(x)&&reviews.get(x).trial_id===t.id&&Date.parse(reviews.get(x).created_at)<=Date.parse(retest.created_at)),'Retest requires linked reviews '+retest.id);
+  if(reg.trial_ids)ok(!reg.trial_ids.includes(t.id),'Retest must use a new trial');
+ }
+ return {datasets:db.datasets.size,cases:[...db.datasets.values()].reduce((n,d)=>n+d.cases.length,0),rubrics:db.rubrics.size,references:refs.size,historical_observations:old.size,regressions:db.regressions.length,retests:(db.retests??[]).length,trials:trials.size,reviews:reviews.size};
 }
 export function activeReviews(db,trialId){
  const list=db.reviews.filter(x=>x.trial_id===trialId),retired=new Set(list.map(x=>x.supersedes_review_id).filter(Boolean));
@@ -275,8 +282,8 @@ export function benchmark(db){
  return {schema_version:1,protocol:'paired-model-comparison-v1',legacy_excluded:db.legacy.length,excluded,groups:output,status:output.length?'DESCRIPTIVE_ONLY':'NO_COMPARABLE_TRIALS'};
 }
 export function appendRecord(db,kind,record){
- ok(['trial','review','reference','regression'].includes(kind),'Invalid record kind');
- const types={trial:['trials','evals/results/trials'],review:['reviews','evals/results/reviews'],reference:['references','evals/references/records'],regression:['regressions','evals/regressions/records']};
+ ok(['trial','review','reference','regression','retest'].includes(kind),'Invalid record kind');
+ const types={trial:['trials','evals/results/trials'],review:['reviews','evals/results/reviews'],reference:['references','evals/references/records'],regression:['regressions','evals/regressions/records'],retest:['retests','evals/regressions/retests']};
  const [key,path]=types[kind];
  const next={...db,[key]:[...db[key],record]};
  validate(next);
@@ -303,4 +310,21 @@ export function calibration(db){
   }
  }
  return {comparisons,notice:'Same-image human/AI agreement only; not validation of judge reliability without sufficient reviewed cases.'};
+}
+
+export function regressionReport(db){
+ return db.regressions.map(reg=>({regression_id:reg.id,prevention:reg.prevention,code_coverage:reg.code_coverage,retests:(db.retests??[]).filter(x=>x.regression_id===reg.id).map(r=>{
+  const t=db.trials.find(x=>x.id===r.trial_id),{c,rubric}=getCase(db,t);
+  const selected=db.reviews.filter(x=>r.review_ids.includes(x.id));
+  const checks=reg.checks.map(id=>{
+   const cr=rubric.criteria.find(x=>x.id===id);
+   if(!cr||!applicable(c,cr,t))return {criterion_id:id,status:'NA'};
+   const grades=selected.flatMap(s=>s.checks.filter(z=>z.criterion_id===id).map(z=>({type:s.evaluator.type,status:z.status})));
+   const status=grades.some(x=>x.status==='REJECT')?'REJECT':grades.some(x=>x.status==='UNVERIFIED')||!grades.some(x=>x.status==='PASS'&&x.type===(cr.method==='code'?'code':'human'))?'UNVERIFIED':'PASS';
+   return {criterion_id:id,status};
+  });
+  const needsTransport=['R001-prompt-collage','R002-empty-stage-device'].includes(reg.id);
+  const status=t.input.fidelity==='PROMPT_DRIFT'||checks.some(x=>x.status==='REJECT')?'REJECT':t.outcome.status!=='generated'||(needsTransport&&t.input.fidelity!=='MATCH')||checks.some(x=>x.status==='UNVERIFIED')||!checks.some(x=>x.status==='PASS')?'UNVERIFIED':'PASS';
+  return {id:r.id,trial_id:t.id,created_at:r.created_at,checks,transport:t.input.fidelity,status};
+ })}));
 }

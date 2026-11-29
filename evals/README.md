@@ -69,9 +69,16 @@ Evals自体は外部通信・課金なし。生成もAI judge APIも別途明示
 新規参照は `evals/references/records/<id>.json`、新規回帰は `evals/regressions/records/<id>.json` に追記する。元の試行・レビューをIDで参照し、別の画像バイナリや採点表を重複保存しない。例（以下は構造例、実績ではない）:
 
 ```json
-{"schema_version":1,"id":"ref-001","case_id":"iphone-front-reference","kind":"approved_direction","trial_id":"trial-001","review_id":"review-001-human","note":"人間が構図方向を採用。実機精度未確認。"}
+{"schema_version":1,"id":"ref-001","case_id":"iphone-front-reference","kind":"approved_direction","trial_id":"trial-001","review_id":"review-001-human","created_at":"2026-11-30T04:00:00Z","note":"人間が構図方向を採用。実機精度未確認。"}
 ```
 ```json
 {"schema_version":1,"id":"R008-example","reference_ids":[],"case_ids":["iphone-front-reference"],"checks":["screens"],"prevention":"白画面にUIを追加しない。実画像を確認。","code_coverage":[],"visual_retest":"PENDING","trial_ids":["trial-002"],"review_ids":["review-002-ai"]}
 ```
-`node evals/cli.mjs add-reference FILE.json` / `add-regression FILE.json` で記録。参照・回帰とも既存trial/reviewの実在、判定根拠が必要。回帰のvisual_retestをPASSにする場合は別途再評価試行を参照し、CI通過だけを根拠にしない。比較は同一人間評価者のカバレッジも報告する。
+`node evals/cli.mjs add-reference FILE.json` / `add-regression FILE.json` で記録。参照・回帰とも既存trial/reviewの実在、判定根拠が必要。回帰レコードのvisual_retestはPENDINGのまま固定し、再検証は別レコードで追記する。比較は同一人間評価者のカバレッジも報告する。
+
+### 回帰再検証
+`evals/regressions/retests/<id>.json` に、同じ回帰条件の再生成trialと評価review IDを登録する。旧判定を上書きせず、再検証結果は参照したレビューから計算する。例（構造例、実績ではない）:
+```json
+{"schema_version":1,"id":"retest-001","regression_id":"R006-repeat-axis-count","trial_id":"trial-003","review_ids":["review-003-human"],"created_at":"2026-11-30T04:30:00Z"}
+```
+`node evals/cli.mjs add-retest FILE.json` / `node evals/cli.mjs regression-report`。AIだけのPASSでは回帰解消としない。R001/R002はプロンプト伝達もMATCHが必要。既存コードCIが通っても画像回帰PASSとはしない。評価時の採用記録はその時点の判定に固定し、後から追加されたレビューで過去の記録自体を改ざんしない。

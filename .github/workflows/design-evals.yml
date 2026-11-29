@@ -27,6 +27,13 @@ jobs:
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
+      - name: Protect published evaluation versions and evidence from overwrite
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          # Existing pinned datasets, rubric versions, historical indexes and records are append-only.
+          git diff --name-status "$BASE_SHA"...HEAD -- evals/rubrics evals/datasets evals/references evals/results evals/regressions | awk '$1 != "A" {print; bad=1} END {exit bad}'
       - name: Validate pinned sources and linked records
         run: node evals/cli.mjs validate
       - name: Test offline evaluation and failure loop

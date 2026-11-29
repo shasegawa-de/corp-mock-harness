@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
-import {load,validate,sha256,fixtureText,measure,verdict,validateTrial,validateReview,reviewTemplate,feedback,calibration,benchmark,imageDimensions} from '../evals/core.mjs';
+import {load,validate,sha256,fixtureText,measure,verdict,validateTrial,validateReview,reviewTemplate,feedback,calibration,benchmark,imageDimensions,regressionReport} from '../evals/core.mjs';
 const root=resolve(import.meta.dirname,'..');
 const db=load(root);
 const base='2026-11-30T00:00:00.000Z',after='2026-11-30T00:01:00.000Z';
@@ -90,7 +90,7 @@ test('new reference and regression records require evidence, and invalid approva
  const t=trial(),h=human(t,'ACCEPT_DIRECTION'),a=ai(t);
  a.checks.find(x=>x.criterion_id==='screens').status='REJECT';a.checks.find(x=>x.criterion_id==='screens').correction='Synthetic correction';
  const d=withRecords([t],[h,a]);
- const ref={schema_version:1,id:'new-direction-test',case_id:t.case_id,kind:'approved_direction',trial_id:t.id,review_id:h.id,note:'Synthetic test'};
+ const ref={schema_version:1,id:'new-direction-test',case_id:t.case_id,kind:'approved_direction',trial_id:t.id,review_id:h.id,created_at:after,note:'Synthetic test'};
  const reg={schema_version:1,id:'new-regression-test',reference_ids:[],case_ids:[t.case_id],checks:['screens'],prevention:'Synthetic prevention',code_coverage:[],visual_retest:'PENDING',trial_ids:[t.id],review_ids:[a.id]};
  assert.doesNotThrow(()=>validate({...d,references:[...d.references,ref],regressions:[...d.regressions,reg]},{pinned:false}));
  assert.throws(()=>validate({...d,references:[...d.references,{...ref,kind:'quality_approved'}]},{pinned:false}),/full current gate/);
@@ -105,4 +105,15 @@ test('benchmark excludes legacy and unknown version, and preserves independent g
  const model=report.groups[0].models[0];assert.equal(model.attempts,1);assert.equal(model.graders.length,3);
  assert.equal(model.graders.find(x=>x.evaluator[0]==='human').mean_craft,4);
  assert.equal(model.graders.find(x=>x.evaluator[0]==='code').mean_craft,null);
+});
+
+test('regression retest is a separate new trial, derived from specific review evidence',()=>{
+ const t=trial('iphone-grid-ivory-detail-vertical-half-offset','test-retest'),h=human(t);
+ const retest={schema_version:1,id:'retest-demo',regression_id:'R006-repeat-axis-count',trial_id:t.id,review_ids:[h.id],created_at:after};
+ const data={...withRecords([t],[h]),retests:[retest]};
+ assert.doesNotThrow(()=>validate(data,{pinned:false}));
+ assert.equal(regressionReport(data).find(x=>x.regression_id===retest.regression_id).retests[0].status,'PASS');
+ const a=ai(t);const aiOnly={...withRecords([t],[a]),retests:[{...retest,review_ids:[a.id]}]};
+ assert.equal(regressionReport(aiOnly).find(x=>x.regression_id===retest.regression_id).retests[0].status,'UNVERIFIED');
+ assert.throws(()=>validate({...data,retests:[{...retest,review_ids:['no-such-review']}]},{pinned:false}),/linked reviews/);
 });

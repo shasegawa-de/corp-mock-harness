@@ -2,7 +2,7 @@
 // No command invokes generation or network access.
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
-import {load,validate,appendRecord,measure,verdict,benchmark,fixtureText,sha256,imageDimensions,reviewTemplate,feedback,calibration} from './core.mjs';
+import {load,validate,appendRecord,measure,verdict,benchmark,fixtureText,sha256,imageDimensions,reviewTemplate,feedback,calibration,regressionReport} from './core.mjs';
 const root=resolve(import.meta.dirname,'..'),db=load(root),[cmd,...args]=process.argv.slice(2);
 const print=x=>console.log(JSON.stringify(x,null,2));
 const trial=id=>{const t=db.trials.find(x=>x.id===id);if(!t)throw Error('Unknown trial '+id);return t;};
@@ -23,7 +23,8 @@ else if(cmd==='review-template'){
 }
 else if(cmd==='feedback'){print(feedback(db,trial(args[0])));}
 else if(cmd==='calibration'){validate(db);print(calibration(db));}
-else if(['add-trial','add-review','add-reference','add-regression'].includes(cmd)){
+else if(cmd==='regression-report'){validate(db);print(regressionReport(db));}
+else if(['add-trial','add-review','add-reference','add-regression','add-retest'].includes(cmd)){
  if(args.length!==1)throw Error(cmd+' RECORD.json');const data=JSON.parse(readFileSync(args[0],'utf8'));appendRecord(db,cmd.slice(4),data);print({recorded:data.id});
 }
 else if(cmd==='measure'){
@@ -32,4 +33,4 @@ else if(cmd==='measure'){
 }
 else if(cmd==='status'){if(args.length!==1)throw Error('status TRIAL_ID');print(verdict(db,trial(args[0])));}
 else if(cmd==='benchmark'){validate(db);print(benchmark(db));}
-else throw Error('Commands: validate | template CASE_ID TRIAL_ID [DATASET@VERSION] | add-trial FILE | add-review FILE | add-reference FILE | add-regression FILE | inspect-image IMAGE | review-template TRIAL_ID REVIEW_ID human|ai EVALUATOR_ID VERSION [AI_MODEL] | measure TRIAL_ID IMAGE REVIEW_ID | status TRIAL_ID | feedback TRIAL_ID | calibration | benchmark');
+else throw Error('Commands: validate | template CASE_ID TRIAL_ID [DATASET@VERSION] | add-trial FILE | add-review FILE | add-reference FILE | add-regression FILE | add-retest FILE | regression-report | inspect-image IMAGE | review-template TRIAL_ID REVIEW_ID human|ai EVALUATOR_ID VERSION [AI_MODEL] | measure TRIAL_ID IMAGE REVIEW_ID | status TRIAL_ID | feedback TRIAL_ID | calibration | benchmark');
