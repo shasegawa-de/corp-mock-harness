@@ -1,0 +1,1230 @@
+{
+  "id": "corp-mock-core",
+  "version": 1,
+  "source": {
+    "path": "configs/presets.json",
+    "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+    "git_blob": "9b69c708bc64ec7958108e85fc02a1982d628cf7",
+    "locator": null
+  },
+  "style": {
+    "path": "STYLE.md",
+    "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+    "git_blob": "02852a33eb670c9b9307fe522072ce489ebd8971",
+    "locator": null
+  },
+  "device_specs": {
+    "path": "configs/devices.json",
+    "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+    "git_blob": "b7b1b24cfb239bd2d0234e0984962f4e4eee7dbd",
+    "locator": null
+  },
+  "note": "Frozen snapshot of current preset contracts; not generated results. Benchmark uses pinned prompts, not mutable main. Add new version for changing inputs.",
+  "cases": [
+    {
+      "id": "iphone-front-reference",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/iphone17/a.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "ea81d9f86cc07cbb855cd836bf2561cda607a3fe",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "iphone17"
+        ],
+        "layout_id": "single",
+        "spatial_mode_id": "grounded",
+        "composition_id": "frontal-centered",
+        "environment_id": "microcement-seamless",
+        "lighting_id": "broad-softbox",
+        "pose_id": "upright",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "iphone-angled-reference",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/iphone17/b.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "0b46076138afe6c7dc49c871cccef672df17ad44",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "iphone17"
+        ],
+        "layout_id": "single",
+        "spatial_mode_id": "grounded",
+        "composition_id": "three-quarter-left",
+        "environment_id": "fiber-cement-panels",
+        "lighting_id": "left-grazing",
+        "pose_id": "upright",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "iphone-smoked-glass-experiment",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/iphone17/d.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "8d00f1f203278bb27f9946dc67d43c4398ededbb",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "iphone17"
+        ],
+        "layout_id": "single",
+        "spatial_mode_id": "grounded",
+        "composition_id": "asymmetric-negative-space",
+        "environment_id": "smoked-glass",
+        "lighting_id": "soft-overhead",
+        "pose_id": "upright",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "mac-suspended-reference",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/macbookpro14/suspended.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "711dcdfb2a9ff9a61ca5a6cdc096e7521ea38cee",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "macbookpro14"
+        ],
+        "layout_id": "single",
+        "spatial_mode_id": "suspended",
+        "composition_id": "three-quarter-left",
+        "environment_id": "suspended-mineral-planes",
+        "lighting_id": "broad-softbox",
+        "pose_id": "open-suspended",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "pair-suspended-reference",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/macbookpro14-iphone17/suspended.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "28e7d3eac7df5fb15bf19126cd572237c573706c",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "macbookpro14",
+          "iphone17"
+        ],
+        "layout_id": "side-by-side",
+        "spatial_mode_id": "suspended",
+        "composition_id": "three-quarter-left",
+        "environment_id": "suspended-mineral-planes",
+        "lighting_id": "broad-softbox",
+        "poses": {
+          "macbookpro14": "open-suspended",
+          "iphone17": "suspended-angled"
+        },
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "iphone-block-reference",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/iphone17/on-block.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "fb376ef6cd3a37102f2d707e4790cbf4956c6681",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "iphone17"
+        ],
+        "layout_id": "single",
+        "spatial_mode_id": "on-block",
+        "composition_id": "display-on-block",
+        "environment_id": "fine-concrete",
+        "lighting_id": "broad-softbox",
+        "pose_id": "upright",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "mac-floor-reference",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/macbookpro14/on-floor.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "3c5766becfdc6f33f2ebfba9db3a7f3daac6783e",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "macbookpro14"
+        ],
+        "layout_id": "single",
+        "spatial_mode_id": "grounded",
+        "composition_id": "frontal-centered",
+        "environment_id": "microcement-seamless",
+        "lighting_id": "soft-overhead",
+        "pose_id": "open-display",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "pair-block-reference",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/macbookpro14-iphone17/on-blocks.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "f700535f988b74be93598577a064655b098bf858",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "macbookpro14",
+          "iphone17"
+        ],
+        "layout_id": "side-by-side",
+        "spatial_mode_id": "on-block",
+        "composition_id": "display-on-block",
+        "environment_id": "fine-concrete",
+        "lighting_id": "broad-softbox",
+        "poses": {
+          "macbookpro14": "open-display",
+          "iphone17": "upright"
+        },
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "iphone-floor-flat",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/iphone17/on-floor-flat.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "7245ec770387c64db5ac7e167f60d97cd782dd42",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "iphone17"
+        ],
+        "layout_id": "single",
+        "pose_id": "flat-face-up",
+        "spatial_mode_id": "grounded",
+        "composition_id": "iphone-oblique-floor",
+        "environment_id": "microcement-seamless",
+        "lighting_id": "soft-overhead",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "iphone-block-flat",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/iphone17/on-block-flat.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "bf5ea534f6215687df037fb973e43bf5a32c4023",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "iphone17"
+        ],
+        "layout_id": "single",
+        "pose_id": "flat-face-up",
+        "spatial_mode_id": "on-block",
+        "composition_id": "iphone-oblique-block",
+        "environment_id": "fine-concrete",
+        "lighting_id": "broad-softbox",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "iphone-block-tilted",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/iphone17/on-block-tilted.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "5a2dccce7e04f3fc7282e8d7628755448f34b839",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "iphone17"
+        ],
+        "layout_id": "single",
+        "pose_id": "tilted-supported",
+        "spatial_mode_id": "on-block",
+        "composition_id": "iphone-tilted-supported",
+        "environment_id": "fine-concrete",
+        "lighting_id": "broad-softbox",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "iphone-suspended",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/iphone17/suspended.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1ba2e80aa7fb0edacf1b3e66112553e40881f628",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "iphone17"
+        ],
+        "layout_id": "single",
+        "pose_id": "suspended-angled",
+        "spatial_mode_id": "suspended",
+        "composition_id": "iphone-suspended-angled",
+        "environment_id": "suspended-mineral-planes",
+        "lighting_id": "broad-softbox",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "iphone-floor-tilted",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/iphone17/on-floor-tilted.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "c0ef7e641ce9ad9aaef0820f5cd9d440eecc0e0b",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "iphone17"
+        ],
+        "layout_id": "single",
+        "pose_id": "tilted-supported",
+        "spatial_mode_id": "grounded",
+        "composition_id": "iphone-tilted-floor",
+        "environment_id": "plaster-corner",
+        "lighting_id": "soft-overhead",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "env-microcement-soft",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/environment/microcement-soft.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "added21175d46350f3c40e7b095b875b8efbf06b",
+        "locator": null
+      },
+      "expected": {
+        "devices": [],
+        "layout_id": "environment-only",
+        "spatial_mode_id": "grounded",
+        "composition_id": "empty-stage",
+        "environment_id": "microcement-seamless",
+        "lighting_id": "broad-softbox",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "env-fiber-corner-left",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/environment/fiber-corner-left.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "80c4c2fd03f279172625223e0b830b804a1cb72a",
+        "locator": null
+      },
+      "expected": {
+        "devices": [],
+        "layout_id": "environment-only",
+        "spatial_mode_id": "grounded",
+        "composition_id": "empty-stage",
+        "environment_id": "fiber-cement-panels",
+        "lighting_id": "left-grazing",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "env-wide-block-soft",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/environment/wide-block-soft.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "afe6abcea48e3830436bcb37b1751a615b5aff65",
+        "locator": null
+      },
+      "expected": {
+        "devices": [],
+        "layout_id": "environment-only",
+        "spatial_mode_id": "on-block",
+        "composition_id": "empty-stage",
+        "environment_id": "fine-concrete",
+        "lighting_id": "soft-overhead",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "env-smoked-glass-soft",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/environment/smoked-glass-soft.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "cbd6037d25895174de9b930082c996d792e96c0f",
+        "locator": null
+      },
+      "expected": {
+        "devices": [],
+        "layout_id": "environment-only",
+        "spatial_mode_id": "grounded",
+        "composition_id": "empty-stage",
+        "environment_id": "smoked-glass",
+        "lighting_id": "soft-overhead",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "env-charcoal-lowkey",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/environment/charcoal-lowkey.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "011519b43e2fae97f90c57e9db80134f7fb6778b",
+        "locator": null
+      },
+      "expected": {
+        "devices": [],
+        "layout_id": "environment-only",
+        "spatial_mode_id": "grounded",
+        "composition_id": "empty-stage",
+        "environment_id": "dark-fiber-cement",
+        "lighting_id": "low-key",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "env-suspended-vertical",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/environment/suspended-vertical.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "43c87b0a514ccda85d3db74002a7d37636bbf60a",
+        "locator": null
+      },
+      "expected": {
+        "devices": [],
+        "layout_id": "environment-only",
+        "spatial_mode_id": "suspended",
+        "composition_id": "empty-stage",
+        "environment_id": "suspended-mineral-planes",
+        "lighting_id": "broad-softbox",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "env-carrara-marble-block",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/environment/carrara-marble-display-block.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "0d86498dd11bc19c91cc26ba8b68fac91044c6e7",
+        "locator": null
+      },
+      "expected": {
+        "devices": [],
+        "layout_id": "environment-only",
+        "spatial_mode_id": "on-block",
+        "composition_id": "empty-stage",
+        "environment_id": "carrara-marble-wide-block",
+        "lighting_id": "broad-softbox",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "two-macs-side-by-side",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/macbookpro14-macbookpro14/side-by-side.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "e77c153042115fe3b01aef37c3346633b9b8bfcd",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "macbookpro14",
+          "macbookpro14"
+        ],
+        "layout_id": "side-by-side",
+        "spatial_mode_id": "grounded",
+        "composition_id": "three-quarter-left",
+        "environment_id": "microcement-seamless",
+        "lighting_id": "soft-overhead",
+        "pose_id": "open-display",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "two-macs-depth-staggered",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/macbookpro14-macbookpro14/suspended-depth.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "684c7595a26587ffbed1cead64b5e22587cb7b66",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "macbookpro14",
+          "macbookpro14"
+        ],
+        "layout_id": "depth-staggered",
+        "spatial_mode_id": "suspended",
+        "composition_id": "three-quarter-right",
+        "environment_id": "suspended-mineral-planes",
+        "lighting_id": "broad-softbox",
+        "pose_id": "open-suspended",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "mac-offwhite-high-oblique",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/macbookpro14/editorial-offwhite-high-oblique.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "7501fdc62f6b1811bdac67c26f1b40dc04c35226",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "macbookpro14"
+        ],
+        "layout_id": "single",
+        "pose_id": "open-display",
+        "spatial_mode_id": "grounded",
+        "composition_id": "mac-elevated-three-quarter",
+        "environment_id": "warm-grain-plaster",
+        "lighting_id": "sculpted-window-light",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "mac-offwhite-low-side",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/macbookpro14/editorial-offwhite-low-side.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "4b2982c3ab164e2db2acb5e70cd5cd5aabc1bd65",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "macbookpro14"
+        ],
+        "layout_id": "single",
+        "pose_id": "open-display",
+        "spatial_mode_id": "grounded",
+        "composition_id": "mac-low-side-profile",
+        "environment_id": "white-cyclorama",
+        "lighting_id": "high-key",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "mac-walnut-chair-sun",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/macbookpro14/editorial-walnut-chair-sun.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "f67d2268e08ae96baeecc857c451421e77ddaf47",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "macbookpro14"
+        ],
+        "layout_id": "single",
+        "pose_id": "open-display",
+        "spatial_mode_id": "furniture-supported",
+        "composition_id": "mac-chair-elevated",
+        "environment_id": "walnut-support-studio",
+        "lighting_id": "window-cut-sun",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "mac-walnut-chair-soft",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/macbookpro14/editorial-walnut-chair-soft.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "575bf68d1a9ac1891be48aa167c41803c3421bfa",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "macbookpro14"
+        ],
+        "layout_id": "single",
+        "pose_id": "open-display",
+        "spatial_mode_id": "furniture-supported",
+        "composition_id": "mac-chair-front",
+        "environment_id": "walnut-support-studio",
+        "lighting_id": "top-left-daylight",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "iphone-grid-ivory-diagonal",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/iphone17/repeated-ivory-diagonal.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "cfb449b252d242a54c27416f426dc1cd6faf76b0",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17"
+        ],
+        "layout_id": "repeated-grid",
+        "spatial_mode_id": "grounded",
+        "pose_id": "flat-face-up",
+        "environment_id": "warm-ivory-seamless",
+        "composition_id": "iphone-tile-steep-oblique",
+        "lighting_id": "soft-overhead",
+        "column_vertical_offset_ratio": 0,
+        "column_vertical_offset_reference": "device_body_length",
+        "column_vertical_offset_target": "center",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "iphone-grid-lightgray-diagonal",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/iphone17/repeated-lightgray-diagonal.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "2c1491971f794a855e25c0c1080a46811cb0dfea",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17"
+        ],
+        "layout_id": "repeated-grid",
+        "spatial_mode_id": "grounded",
+        "pose_id": "flat-face-up",
+        "environment_id": "pale-gray-seamless",
+        "composition_id": "iphone-tile-steep-oblique",
+        "lighting_id": "high-key",
+        "column_vertical_offset_ratio": 0,
+        "column_vertical_offset_reference": "device_body_length",
+        "column_vertical_offset_target": "center",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "iphone-grid-ivory-low-oblique",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/iphone17/repeated-ivory-low-oblique.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "788824cc3ca3f34c66550ec8bd69ab2bedf44942",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17"
+        ],
+        "layout_id": "repeated-grid",
+        "spatial_mode_id": "grounded",
+        "pose_id": "flat-face-up",
+        "environment_id": "warm-ivory-seamless",
+        "composition_id": "iphone-tile-low-oblique",
+        "lighting_id": "soft-overhead",
+        "column_vertical_offset_ratio": 0,
+        "column_vertical_offset_reference": "device_body_length",
+        "column_vertical_offset_target": "center",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "iphone-grid-lightgray-low-oblique",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/iphone17/repeated-lightgray-low-oblique.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "99d18caa856cf7b65ead53fee6d125be71c2a38b",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17"
+        ],
+        "layout_id": "repeated-grid",
+        "spatial_mode_id": "grounded",
+        "pose_id": "flat-face-up",
+        "environment_id": "pale-gray-seamless",
+        "composition_id": "iphone-tile-low-oblique",
+        "lighting_id": "high-key",
+        "column_vertical_offset_ratio": 0,
+        "column_vertical_offset_reference": "device_body_length",
+        "column_vertical_offset_target": "center",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "iphone-grid-pro-ivory-steep",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/iphone17pro/repeated-ivory-steep.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "4e2b0186f9b97db4ef191bb649b742de0745d1df",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "iphone17pro",
+          "iphone17pro",
+          "iphone17pro",
+          "iphone17pro",
+          "iphone17pro",
+          "iphone17pro"
+        ],
+        "layout_id": "repeated-grid",
+        "spatial_mode_id": "grounded",
+        "pose_id": "flat-face-up",
+        "environment_id": "warm-ivory-seamless",
+        "composition_id": "iphone-tile-steep-oblique",
+        "lighting_id": "soft-overhead",
+        "column_vertical_offset_ratio": 0,
+        "column_vertical_offset_reference": "device_body_length",
+        "column_vertical_offset_target": "center",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "iphone-grid-pro-gray-steep",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/iphone17pro/repeated-gray-steep.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "58ed478337e6537932ad09c8ddd0908236dbec25",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "iphone17pro",
+          "iphone17pro",
+          "iphone17pro",
+          "iphone17pro",
+          "iphone17pro",
+          "iphone17pro"
+        ],
+        "layout_id": "repeated-grid",
+        "spatial_mode_id": "grounded",
+        "pose_id": "flat-face-up",
+        "environment_id": "pale-gray-seamless",
+        "composition_id": "iphone-tile-steep-oblique",
+        "lighting_id": "high-key",
+        "column_vertical_offset_ratio": 0,
+        "column_vertical_offset_reference": "device_body_length",
+        "column_vertical_offset_target": "center",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "iphone-grid-ivory-diagonal-half-offset",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/iphone17/repeated-ivory-diagonal-half-offset.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "e1b6aaf489f3bba3912eaf3850ca479f5690495d",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17"
+        ],
+        "layout_id": "repeated-grid-half-offset",
+        "spatial_mode_id": "grounded",
+        "pose_id": "flat-face-up",
+        "environment_id": "warm-ivory-seamless",
+        "composition_id": "iphone-tile-steep-oblique",
+        "lighting_id": "soft-overhead",
+        "column_vertical_offset_ratio": 0.5,
+        "column_vertical_offset_reference": "device_body_length",
+        "column_vertical_offset_target": "center",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "iphone-grid-lightgray-diagonal-half-offset",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/iphone17/repeated-lightgray-diagonal-half-offset.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "7aa2f4088a73e89259ae8a04d46c70b378179088",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17"
+        ],
+        "layout_id": "repeated-grid-half-offset",
+        "spatial_mode_id": "grounded",
+        "pose_id": "flat-face-up",
+        "environment_id": "pale-gray-seamless",
+        "composition_id": "iphone-tile-steep-oblique",
+        "lighting_id": "high-key",
+        "column_vertical_offset_ratio": 0.5,
+        "column_vertical_offset_reference": "device_body_length",
+        "column_vertical_offset_target": "center",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "iphone-grid-ivory-low-oblique-half-offset",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/iphone17/repeated-ivory-low-oblique-half-offset.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "44ae2504a382ba051fe2deb511fb502dc5e94cce",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17"
+        ],
+        "layout_id": "repeated-grid-half-offset",
+        "spatial_mode_id": "grounded",
+        "pose_id": "flat-face-up",
+        "environment_id": "warm-ivory-seamless",
+        "composition_id": "iphone-tile-low-oblique",
+        "lighting_id": "soft-overhead",
+        "column_vertical_offset_ratio": 0.5,
+        "column_vertical_offset_reference": "device_body_length",
+        "column_vertical_offset_target": "center",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "iphone-grid-lightgray-low-oblique-half-offset",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/iphone17/repeated-lightgray-low-oblique-half-offset.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "bbac9e265ce2b4a39e09d26285ccc69b1d3ac4b0",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17"
+        ],
+        "layout_id": "repeated-grid-half-offset",
+        "spatial_mode_id": "grounded",
+        "pose_id": "flat-face-up",
+        "environment_id": "pale-gray-seamless",
+        "composition_id": "iphone-tile-low-oblique",
+        "lighting_id": "high-key",
+        "column_vertical_offset_ratio": 0.5,
+        "column_vertical_offset_reference": "device_body_length",
+        "column_vertical_offset_target": "center",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "iphone-grid-pro-ivory-steep-half-offset",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/iphone17pro/repeated-ivory-steep-half-offset.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "119b994d8c052f58c2ac63433eba4a08c3e0b1f8",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "iphone17pro",
+          "iphone17pro",
+          "iphone17pro",
+          "iphone17pro",
+          "iphone17pro",
+          "iphone17pro"
+        ],
+        "layout_id": "repeated-grid-half-offset",
+        "spatial_mode_id": "grounded",
+        "pose_id": "flat-face-up",
+        "environment_id": "warm-ivory-seamless",
+        "composition_id": "iphone-tile-steep-oblique",
+        "lighting_id": "soft-overhead",
+        "column_vertical_offset_ratio": 0.5,
+        "column_vertical_offset_reference": "device_body_length",
+        "column_vertical_offset_target": "center",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "iphone-grid-pro-gray-steep-half-offset",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/iphone17pro/repeated-gray-steep-half-offset.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1126ec724c07990ac6be21d2eba72a2667de688d",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "iphone17pro",
+          "iphone17pro",
+          "iphone17pro",
+          "iphone17pro",
+          "iphone17pro",
+          "iphone17pro"
+        ],
+        "layout_id": "repeated-grid-half-offset",
+        "spatial_mode_id": "grounded",
+        "pose_id": "flat-face-up",
+        "environment_id": "pale-gray-seamless",
+        "composition_id": "iphone-tile-steep-oblique",
+        "lighting_id": "high-key",
+        "column_vertical_offset_ratio": 0.5,
+        "column_vertical_offset_reference": "device_body_length",
+        "column_vertical_offset_target": "center",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "iphone-grid-ivory-detail-vertical-half-offset",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/iphone17/repeated-ivory-detail-vertical-half-offset.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "60be30c87e604193d27108c173becdd128b7dcd1",
+        "locator": null
+      },
+      "expected": {
+        "devices": [
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17",
+          "iphone17"
+        ],
+        "layout_id": "repeated-grid-half-offset",
+        "spatial_mode_id": "grounded",
+        "pose_id": "flat-face-up",
+        "environment_id": "warm-ivory-seamless",
+        "composition_id": "iphone-tile-detail-closeup",
+        "lighting_id": "soft-overhead",
+        "column_vertical_offset_ratio": 0.5,
+        "column_vertical_offset_reference": "device_body_length",
+        "column_vertical_offset_target": "center",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "surface-microcement-wall-floor",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/architectural-surfaces/microcement-wall-floor.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "d2e18a939a6f220ab0568ed3e96c564d7172e9fd",
+        "locator": null
+      },
+      "expected": {
+        "surface_type": "wall-floor-junction",
+        "devices": [],
+        "layout_id": "environment-only",
+        "spatial_mode_id": "grounded",
+        "composition_id": "empty-stage",
+        "environment_id": "microcement-seamless",
+        "lighting_id": "broad-softbox",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "surface-fiber-cement-wall",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/architectural-surfaces/fiber-cement-wall-panels.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "967c688db853d54a8d3c8b4a6009a5519b3c5b9d",
+        "locator": null
+      },
+      "expected": {
+        "surface_type": "vertical-wall",
+        "devices": [],
+        "layout_id": "environment-only",
+        "spatial_mode_id": "grounded",
+        "composition_id": "empty-stage",
+        "environment_id": "fiber-cement-panels",
+        "lighting_id": "left-grazing",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "surface-smoked-glass-mineral",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/architectural-surfaces/smoked-glass-and-mineral.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "889fb8fab189050e6fb96df83009b822b5e4c082",
+        "locator": null
+      },
+      "expected": {
+        "surface_type": "vertical-wall-and-floor",
+        "devices": [],
+        "layout_id": "environment-only",
+        "spatial_mode_id": "grounded",
+        "composition_id": "empty-stage",
+        "environment_id": "smoked-glass",
+        "lighting_id": "soft-overhead",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "surface-charcoal-wall-floor",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/architectural-surfaces/charcoal-wall-floor.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "84acc3c5ed9aa2ae02c6d3fbab5e1f166d38e161",
+        "locator": null
+      },
+      "expected": {
+        "surface_type": "wall-floor-corner",
+        "devices": [],
+        "layout_id": "environment-only",
+        "spatial_mode_id": "grounded",
+        "composition_id": "empty-stage",
+        "environment_id": "dark-fiber-cement",
+        "lighting_id": "low-key",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "surface-microcement-floor",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/architectural-surfaces/microcement-floor-plane.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "274f7972fd8013954f0878cd7e63715d48e0f7f0",
+        "locator": null
+      },
+      "expected": {
+        "surface_type": "horizontal-floor",
+        "devices": [],
+        "layout_id": "environment-only",
+        "spatial_mode_id": "grounded",
+        "composition_id": "floor-plane-emphasis",
+        "environment_id": "microcement-seamless",
+        "lighting_id": "left-grazing",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "surface-sandblasted-floor",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/architectural-surfaces/sandblasted-concrete-floor.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "29972d5b466f2c6a6a2fbdf29a1128ed4a2396d3",
+        "locator": null
+      },
+      "expected": {
+        "surface_type": "horizontal-floor",
+        "devices": [],
+        "layout_id": "environment-only",
+        "spatial_mode_id": "grounded",
+        "composition_id": "floor-plane-emphasis",
+        "environment_id": "fine-concrete",
+        "lighting_id": "right-grazing",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "surface-carrara-marble",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/architectural-surfaces/carrara-marble-wall-floor.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "33c4badf27a6ed1aa47f4a51c404394e6d04455b",
+        "locator": null
+      },
+      "expected": {
+        "surface_type": "wall-floor-junction",
+        "devices": [],
+        "layout_id": "environment-only",
+        "spatial_mode_id": "grounded",
+        "composition_id": "empty-stage",
+        "environment_id": "carrara-marble-wall-floor",
+        "lighting_id": "broad-softbox",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    },
+    {
+      "id": "surface-graphite-marble",
+      "purpose": "capability",
+      "rubric": "corp-mock-quality@1",
+      "prompt": {
+        "path": "prompts/architectural-surfaces/graphite-marble-wall-floor.txt",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "0fa92a5231bd99a2b1a5672aa466813ab5bf4db9",
+        "locator": null
+      },
+      "expected": {
+        "surface_type": "wall-floor-corner",
+        "devices": [],
+        "layout_id": "environment-only",
+        "spatial_mode_id": "grounded",
+        "composition_id": "empty-stage",
+        "environment_id": "graphite-marble-wall-floor",
+        "lighting_id": "low-key",
+        "aspect_ratio": "16:9"
+      },
+      "baseline": "UNMEASURED"
+    }
+  ]
+}

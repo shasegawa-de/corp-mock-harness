@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "paired-model-comparison-v1",
+  "dataset": "corp-mock-core@1",
+  "rubric": "corp-mock-quality@1",
+  "group_by": [
+    "case_id",
+    "dataset_version",
+    "rubric_version",
+    "frozen_prompt_sha256",
+    "generation_settings",
+    "generation_route",
+    "harness_commit",
+    "evaluator_type",
+    "evaluator_model",
+    "evaluator_version"
+  ],
+  "minimum_trials_per_model_case": 3,
+  "metrics": [
+    "attempt_count",
+    "hard_pass_count",
+    "reject_count",
+    "unverified_count",
+    "human_direction_accept_count",
+    "mean_craft_score",
+    "cost_if_known",
+    "latency_if_known"
+  ],
+  "rules": [
+    "Freeze case, prompt and settings; vary only target generator model/version; isolate sessions; run same number of independent trials per case.",
+    "Never pool human, AI or code-only scores; blind human comparisons to generator identity; calibrate AI judge against matched human evaluations; report disagreements.",
+    "Report coverage and unknowns; exclude legacy observations and unknown model/version from model rankings.",
+    "Minimum 3 trials is a provisional reporting threshold, not statistical significance or proof of superiority.",
+    "No generation or paid evaluation without explicit authorization.",
+    "comparison_ready requires at least two generators, balanced attempts, no unknown visual grades or drift, and minimum count; compare aesthetic scores only for matching grader identity/version and covered cases. No automatic ranking.",
+    "Comparison readiness requires an observed matching submitted hash or effective prompt for every trial; known submission mismatch blocks the batch and is counted as transport drift. Report effective-prompt unknown counts separately."
+  ]
+}

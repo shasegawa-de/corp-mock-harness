@@ -49,3 +49,6 @@ This is **one complete image prompt**, not one part of a set. B, C and D must ea
 3. Some interfaces infer or rewrite the prompt from the conversation. When exact delivery cannot be inspected, report `PROMPT_UNVERIFIED`, not `MATCH`; keep the immediate handoff limited to the single scene. Where controllability is essential, use an interface accepting explicit prompt text.
 4. Inspect the resulting **actual image** independently for hardware, camera, framing, gray architectural material, props and single-frame layout. A good prompt does not guarantee a good image.
 5. Reject and revise only the failed scene. Save audit details only if repository write access and explicit approval exist.
+
+## Design Evals (2026-11-30)
+The independent [evals/README.md](evals/README.md) is the current post-generation evaluation workflow. Record a trial and separate reviewer results there. The earlier text is historical debugging guidance; no duplicate review table or per-batch Markdown QA is needed.

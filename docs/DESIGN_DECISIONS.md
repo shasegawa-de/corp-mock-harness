@@ -215,3 +215,8 @@
 
 - [決定] Remove EX07「iPhone反復・アイボリー／低い視点」 and EX08「iPhone反復・グレー／低い視点」 from the active gallery, table and manifest. Both were single-phone previews rather than the requested repeated-device scenes.
 - [決定] Preserve all reusable prompt presets, including low-oblique composition and both repetition layouts, and retain historical assets/QA records for traceability. Keep EX09 and EX01–EX04 unchanged. Total 37 cards (32 existing + 5 provisional).
+
+## 2026-11-30 — Design Evals separate from generation
+- [決定] New machine-readable evaluation records live only under `evals/`. Current style/configs remain generation authority; rubric is the evaluation authority. Historical Markdown and asset manifests remain primary evidence for existing decisions; the legacy index references them, never invents missing scores.
+- [決定] Human, AI and code graders are separate; direction acceptance, full QA and publication are distinct. No paid generation or judge API without permission. Preserve existing catalog UI and approved binaries.
+- [暫定] Benchmark sample minimum and aspect-ratio tolerance are evaluation v1 policy; calibrate AI judges and test actual images before ranking or promotion. See [Evals](../evals/README.md).

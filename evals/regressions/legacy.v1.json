@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "regressions": [
+    {
+      "id": "R001-prompt-collage",
+      "reference_ids": [
+        "history-batch-collage"
+      ],
+      "case_ids": [
+        "iphone-front-reference"
+      ],
+      "checks": [
+        "single_frame",
+        "device_count"
+      ],
+      "prevention": "Freeze one prompt per image; inspect effective tool prompt; stop batch on drift.",
+      "code_coverage": [
+        "tests/gpt-image-transport.test.mjs",
+        "tests/prompt-builder.test.mjs"
+      ],
+      "visual_retest": "PENDING"
+    },
+    {
+      "id": "R002-empty-stage-device",
+      "reference_ids": [
+        "gen-2ef1b40f-854b-49cc-894e-dbe34fac7b92"
+      ],
+      "case_ids": [
+        "surface-microcement-wall-floor"
+      ],
+      "checks": [
+        "device_count",
+        "exclusions"
+      ],
+      "prevention": "No products; check actual output; stop on prompt drift.",
+      "code_coverage": [
+        "tests/gpt-image-transport.test.mjs"
+      ],
+      "visual_retest": "PENDING"
+    },
+    {
+      "id": "R003-material-carryover",
+      "reference_ids": [
+        "gen-59ce4cc7-3e99-4d0a-abbf-493d7a9f3fa2",
+        "gen-0eabcf11-7523-4ab4-9fd7-07b6bd5e34f9",
+        "gen-97d492a9-b492-4fcd-ae46-8d0aa4787211",
+        "gen-6fa167ab-7d12-4a67-8d54-30e41c747014",
+        "gen-eb4be426-e37b-4a96-a5c7-51bd5c4c5799",
+        "gen-1d2c237a-0b0a-409f-a2ea-e2f209ebf64f",
+        "gen-ad692e82-ae8a-48d1-bce5-163856cb01ae",
+        "gen-df9495d7-e6f0-4feb-a42e-40a925813396",
+        "gen-5236267e-99f4-4a09-b814-3dd48ba93c68",
+        "gen-b3599b5c-a30c-46a9-8041-8c12bada704d",
+        "gen-75ee0326-1c70-4b0b-b44a-8c42ea7695a8",
+        "gen-e8c76f6b-7a2b-4bda-b359-bf5681edc125"
+      ],
+      "case_ids": [
+        "surface-microcement-wall-floor",
+        "surface-fiber-cement-wall",
+        "surface-carrara-marble",
+        "surface-graphite-marble"
+      ],
+      "checks": [
+        "material",
+        "lighting",
+        "exclusions"
+      ],
+      "prevention": "Isolate scene, verify material, prevent unintended partitions/window/foliage; do not repeat unchanged failed route.",
+      "code_coverage": [],
+      "visual_retest": "PENDING"
+    },
+    {
+      "id": "R004-suspended-floor",
+      "reference_ids": [
+        "history-S"
+      ],
+      "case_ids": [
+        "pair-suspended-reference",
+        "two-macs-depth-staggered"
+      ],
+      "checks": [
+        "support",
+        "layout"
+      ],
+      "prevention": "No floor, horizon, plinth or ground shadows.",
+      "code_coverage": [
+        "tests/prompt-builder.test.mjs"
+      ],
+      "visual_retest": "PENDING"
+    },
+    {
+      "id": "R005-walnut-support",
+      "reference_ids": [
+        "EX04"
+      ],
+      "case_ids": [
+        "mac-walnut-chair-soft"
+      ],
+      "checks": [
+        "support",
+        "exclusions"
+      ],
+      "prevention": "Stable single Mac on tall walnut block; no plants or chair.",
+      "code_coverage": [
+        "tests/editorial-scenes.test.mjs"
+      ],
+      "visual_retest": "PENDING"
+    },
+    {
+      "id": "R006-repeat-axis-count",
+      "reference_ids": [
+        "EX06",
+        "EX07",
+        "EX08",
+        "EX09"
+      ],
+      "case_ids": [
+        "iphone-grid-ivory-diagonal-half-offset",
+        "iphone-grid-ivory-low-oblique",
+        "iphone-grid-lightgray-low-oblique",
+        "iphone-grid-ivory-detail-vertical-half-offset"
+      ],
+      "checks": [
+        "device_count",
+        "repeat_geometry",
+        "hardware",
+        "screens"
+      ],
+      "prevention": "Six identical fronts; vertical pitch, center column 50% long-axis; allow edge crop; require evidence for exact offset.",
+      "code_coverage": [
+        "tests/repeated-iphone.test.mjs"
+      ],
+      "visual_retest": "PENDING"
+    },
+    {
+      "id": "R007-smoked-light",
+      "reference_ids": [
+        "history-D"
+      ],
+      "case_ids": [
+        "iphone-smoked-glass-experiment"
+      ],
+      "checks": [
+        "lighting"
+      ],
+      "prevention": "Soft overhead, not strong diagonal daylight.",
+      "code_coverage": [],
+      "visual_retest": "PENDING"
+    }
+  ]
+}

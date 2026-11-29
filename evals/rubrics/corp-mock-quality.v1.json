@@ -1,0 +1,173 @@
+{
+  "id": "corp-mock-quality",
+  "version": 1,
+  "status": "active-eval-policy",
+  "source": [
+    {
+      "path": "STYLE.md",
+      "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+      "git_blob": "02852a33eb670c9b9307fe522072ce489ebd8971",
+      "locator": null
+    },
+    {
+      "path": "AGENTS.md",
+      "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+      "git_blob": "386d8c50d38b421229937a42f93b79195a5627ca",
+      "locator": null
+    },
+    {
+      "path": ".agents/skills/quality-check/SKILL.md",
+      "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+      "git_blob": "368db286028d2bab717e5d658858b4c30060ea1a",
+      "locator": null
+    },
+    {
+      "path": "templates/review.md",
+      "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+      "git_blob": "5b8477e5b64c4eb51007a688216b03c1ee7dab7f",
+      "locator": null
+    }
+  ],
+  "status_values": [
+    "PASS",
+    "REJECT",
+    "UNVERIFIED",
+    "NA"
+  ],
+  "aspect_ratio": {
+    "target": 1.7777777777777777,
+    "absolute_tolerance": 0.005,
+    "note": "Evaluation tolerance for near-16:9 accepted originals; not a change to production render requests."
+  },
+  "criteria": [
+    {
+      "id": "single_frame",
+      "kind": "hard",
+      "applies": "always",
+      "method": "visual",
+      "description": "One coherent camera/frame, no collage, panels or contact sheet."
+    },
+    {
+      "id": "aspect_ratio",
+      "kind": "hard",
+      "applies": "always",
+      "method": "code",
+      "description": "Measure actual image dimensions; target 16:9 within tolerance."
+    },
+    {
+      "id": "device_count",
+      "kind": "hard",
+      "applies": "always",
+      "method": "visual",
+      "description": "Match requested count and device models; zero for empty stage; intentional perimeter clipping in repeats is allowed, never count invisible devices as proven."
+    },
+    {
+      "id": "hardware",
+      "kind": "hard",
+      "applies": "devices",
+      "method": "visual",
+      "description": "Faithful model-specific proportions, thickness, bezel, hinge, Dynamic Island, buttons/ports as applicable. Require actual visual or measurement evidence; exact physical fidelity unverified without reference."
+    },
+    {
+      "id": "screens",
+      "kind": "hard",
+      "applies": "devices",
+      "method": "visual",
+      "description": "Blank featureless pure white; central repeats fully visible, edge crop allowed; no UI, text or occluding reflections."
+    },
+    {
+      "id": "pose",
+      "kind": "hard",
+      "applies": "devices",
+      "method": "visual",
+      "description": "Selected phone pose; all Mac displays open. Keyboard/trackpad visible except physically justified mac-chair-front low view."
+    },
+    {
+      "id": "layout",
+      "kind": "hard",
+      "applies": "always",
+      "method": "visual",
+      "description": "Selected device placement, scale, depth, framing and intentional negative space; no squeeze-to-fit of repeats."
+    },
+    {
+      "id": "repeat_geometry",
+      "kind": "hard",
+      "applies": "repeat",
+      "method": "visual",
+      "description": "Same model, fronts up, three evenly spaced vertical columns, equal vertical pitch, 0 or 0.5 center-column downward displacement measured against long handset body, never width/horizontal rows. Exact geometry unverified absent measurement."
+    },
+    {
+      "id": "support",
+      "kind": "hard",
+      "applies": "always",
+      "method": "visual",
+      "description": "Match spatial mode: grounded contact; broad mineral top for flat iPhone; credible supports; hover above visible floor; suspended no floor, horizon or ground shadow; walnut support only single Mac, no chair."
+    },
+    {
+      "id": "camera",
+      "kind": "hard",
+      "applies": "always",
+      "method": "visual",
+      "description": "Match selected camera and pose; no generic high view or 90-degree top-down; allowed repeat and Mac specific elevated/low view exceptions."
+    },
+    {
+      "id": "material",
+      "kind": "hard",
+      "applies": "always",
+      "method": "visual",
+      "description": "Selected surface, material scale and coherent architecture, maximum three planes per applicable contract; no unintended room, partitions or decoration."
+    },
+    {
+      "id": "lighting",
+      "kind": "hard",
+      "applies": "always",
+      "method": "visual",
+      "description": "Selected illumination and physically consistent shadows/reflections."
+    },
+    {
+      "id": "exclusions",
+      "kind": "hard",
+      "applies": "always",
+      "method": "visual",
+      "description": "No unintended props, people, hands, logos, UI, text, plants, watermark; only contract-approved support."
+    },
+    {
+      "id": "craft",
+      "kind": "score",
+      "applies": "always",
+      "method": "visual",
+      "description": "Premium photo realism, texture scale, tonal control, natural shadow and metal quality.",
+      "anchors": {
+        "1": "unusable",
+        "2": "major visible defects",
+        "3": "credible but ordinary / revisions needed",
+        "4": "professional, coherent and restrained",
+        "5": "exceptional control and fidelity"
+      }
+    },
+    {
+      "id": "distinctiveness",
+      "kind": "score",
+      "applies": "comparison",
+      "method": "visual",
+      "description": "Distinct visual direction versus a specified reference set, not merely cosmetic variation.",
+      "anchors": {
+        "1": "near duplicate",
+        "2": "cosmetic only",
+        "3": "some meaningful difference",
+        "4": "clearly distinct and brief-appropriate",
+        "5": "strong novel direction without sacrificing brief"
+      }
+    }
+  ],
+  "policy": {
+    "hard_gate": "All applicable hard checks require evidence; code aspect ratio + human visual checks; unresolved conflicting reject/unknown blocks full quality approval. AI alone cannot approve. Aesthetic scores remain separate; no invented threshold.",
+    "prompt_transport": "MATCH/PROMPT_DRIFT/PROMPT_UNVERIFIED separate from image quality. Drift stops batch. Exact HTTP submission is not proof of internal prompt.",
+    "human_decisions": [
+      "PENDING",
+      "ACCEPT_DIRECTION",
+      "APPROVE_QUALITY",
+      "REJECT"
+    ]
+  }
+}

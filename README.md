@@ -4,6 +4,10 @@
 
 > **AIへの最優先指示：画像生成をすぐに開始しないこと。** GitHub `main`の生ファイル [AGENTS.md](AGENTS.md)、[STYLE.md](STYLE.md)、[configs/devices.json](configs/devices.json)、[configs/presets.json](configs/presets.json) を**4つとも全文読み込んでから**、AGENTS.mdのゲート・シーン設計・生成・QAを順に実行してください。取得できなければ生成せず確認を求めてください。**ZIPや記憶による代用は禁止です。**
 
+## Design Evals
+
+[評価基盤・運用ルール](evals/README.md) — 生成とは独立したモデル非依存の評価正本。既存の承認・不合格履歴を参照し、試行・人間/AI/コード評価・回帰条件を機械可読形式で蓄積します。API未実行で検証可能です。
+
 ## 新しいチャット・Codexへの引き継ぎ
 
 [**DESIGN_DECISIONS.md — デザイン判断基準・採用／却下理由・レビューの目線**](docs/DESIGN_DECISIONS.md) は、vNextのUI・画像の品質・QA・承認に関する**現在の判断ガイド**です。新たなUI調整を行う際は、実装コードとともに確認してください。

@@ -1,0 +1,799 @@
+{
+  "schema_version": 1,
+  "source_commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+  "description": "One-time normalized historical observations, not newly scored trials. Original evidence remains authoritative; no fabricated grader/model/score, exclude from numeric benchmark.",
+  "observations": [
+    {
+      "id": "legacy-MR2",
+      "reference_id": "MR2",
+      "case_id": "surface-graphite-marble",
+      "kind": "historical_observation",
+      "reviewer_type": "human",
+      "decision": "ACCEPT_DIRECTION",
+      "scope": "visual_direction",
+      "reason": "Explicit user visual approval; material identity and exact effective prompt unverified.",
+      "source": {
+        "path": "assets/architectural-surfaces/approved-manifest.json",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "08280dff7caf00e433a0c2f0b0dfb551a0dd095c",
+        "locator": "images[id=MR2] and review_status"
+      },
+      "generator": {
+        "provider": "ChatGPT GPT Image",
+        "model": null,
+        "generation_id": null
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-TX1",
+      "reference_id": "TX1",
+      "case_id": "surface-microcement-wall-floor",
+      "kind": "historical_observation",
+      "reviewer_type": "human",
+      "decision": "ACCEPT_DIRECTION",
+      "scope": "visual_direction",
+      "reason": "Explicit user visual approval; material identity and exact effective prompt unverified.",
+      "source": {
+        "path": "assets/architectural-surfaces/approved-manifest.json",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "08280dff7caf00e433a0c2f0b0dfb551a0dd095c",
+        "locator": "images[id=TX1] and review_status"
+      },
+      "generator": {
+        "provider": "ChatGPT GPT Image",
+        "model": null,
+        "generation_id": null
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-TX2",
+      "reference_id": "TX2",
+      "case_id": "surface-fiber-cement-wall",
+      "kind": "historical_observation",
+      "reviewer_type": "human",
+      "decision": "ACCEPT_DIRECTION",
+      "scope": "visual_direction",
+      "reason": "Explicit user visual approval; material identity and exact effective prompt unverified.",
+      "source": {
+        "path": "assets/architectural-surfaces/approved-manifest.json",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "08280dff7caf00e433a0c2f0b0dfb551a0dd095c",
+        "locator": "images[id=TX2] and review_status"
+      },
+      "generator": {
+        "provider": "ChatGPT GPT Image",
+        "model": null,
+        "generation_id": null
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-MR1",
+      "reference_id": "MR1",
+      "case_id": "surface-carrara-marble",
+      "kind": "historical_observation",
+      "reviewer_type": "human",
+      "decision": "ACCEPT_DIRECTION",
+      "scope": "visual_direction",
+      "reason": "Explicit user visual approval; material identity and exact effective prompt unverified.",
+      "source": {
+        "path": "assets/architectural-surfaces/approved-manifest.json",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "08280dff7caf00e433a0c2f0b0dfb551a0dd095c",
+        "locator": "images[id=MR1] and review_status"
+      },
+      "generator": {
+        "provider": "ChatGPT GPT Image",
+        "model": null,
+        "generation_id": null
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-MM1",
+      "reference_id": "MM1",
+      "case_id": "two-macs-side-by-side",
+      "kind": "historical_observation",
+      "reviewer_type": "human",
+      "decision": "ACCEPT_DIRECTION",
+      "scope": "visual_direction",
+      "reason": "COMPOSITION_AND_LIGHTING_ACCEPTED__DETAIL_QA_PENDING; VISUAL_DIRECTION_ACCEPTED; actual reference layout may differ from fixture; exact geometry and prompt unverified.",
+      "source": {
+        "path": "assets/macbook-pair/generation-manifest.json",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "5d7f5782fb75b8ec8644b7daac9d7c44bcb861c5",
+        "locator": "images[id=MM1]"
+      },
+      "generator": {
+        "provider": "OpenAI image generation",
+        "model": null,
+        "generation_id": null
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-MM2",
+      "reference_id": "MM2",
+      "case_id": "two-macs-depth-staggered",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "PENDING",
+      "scope": "visual_direction",
+      "reason": "BACKGROUND_REVISED__PRELIMINARY_PASS__DETAIL_QA_PENDING; PENDING; actual reference layout may differ from fixture; exact geometry and prompt unverified.",
+      "source": {
+        "path": "assets/macbook-pair/generation-manifest.json",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "5d7f5782fb75b8ec8644b7daac9d7c44bcb861c5",
+        "locator": "images[id=MM2]"
+      },
+      "generator": {
+        "provider": "OpenAI image generation",
+        "model": null,
+        "generation_id": null
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-EX01",
+      "reference_id": "EX01",
+      "case_id": "mac-offwhite-high-oblique",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "PENDING",
+      "scope": "visual_direction",
+      "reason": "暖色微細粒子と斜光を方向性として確認。実機寸法・光学精度は未検証。",
+      "source": {
+        "path": "assets/experimental-previews/manifest.json",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "81d2a13b402677a348e6fd4ae2a3703e0be32bf2",
+        "locator": "images[id=EX01]"
+      },
+      "generator": {
+        "provider": "ChatGPT ImageGen",
+        "model": null,
+        "generation_id": null
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-EX02",
+      "reference_id": "EX02",
+      "case_id": "mac-offwhite-low-side",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "PENDING",
+      "scope": "visual_direction",
+      "reason": "床壁の境目のない白ホリ空間。キーボード視認性と厳密な撮影角は未検証。",
+      "source": {
+        "path": "assets/experimental-previews/manifest.json",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "81d2a13b402677a348e6fd4ae2a3703e0be32bf2",
+        "locator": "images[id=EX02]"
+      },
+      "generator": {
+        "provider": "ChatGPT ImageGen",
+        "model": null,
+        "generation_id": null
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-EX03",
+      "reference_id": "EX03",
+      "case_id": "mac-walnut-chair-sun",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "PENDING",
+      "scope": "visual_direction",
+      "reason": "椅子ではなく厚い木製天板。木材と光の方向性は確認、実機形状は未検証。",
+      "source": {
+        "path": "assets/experimental-previews/manifest.json",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "81d2a13b402677a348e6fd4ae2a3703e0be32bf2",
+        "locator": "images[id=EX03]"
+      },
+      "generator": {
+        "provider": "ChatGPT ImageGen",
+        "model": null,
+        "generation_id": null
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-EX04",
+      "reference_id": "EX04",
+      "case_id": "mac-walnut-chair-soft",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "REJECT",
+      "scope": "visual_direction",
+      "reason": "台座上面より低い見上げ構図は表現。植物が混入し、筐体の支持が不自然なため画像QA不合格。",
+      "source": {
+        "path": "assets/experimental-previews/manifest.json",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "81d2a13b402677a348e6fd4ae2a3703e0be32bf2",
+        "locator": "images[id=EX04]"
+      },
+      "generator": {
+        "provider": "ChatGPT ImageGen",
+        "model": null,
+        "generation_id": null
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-EX09",
+      "reference_id": "EX09",
+      "case_id": "iphone-grid-ivory-detail-vertical-half-offset",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "PENDING",
+      "scope": "visual_direction",
+      "reason": "今回生成した16:9横長の近接斜め俯瞰プレビュー（1672×941px）。薄い筐体、白画面、広い余白の方向性確認用。縦列の筐体長50％ずれ・実機のボタン／端子寸法・登録プロンプトとの一致は未検証。",
+      "source": {
+        "path": "assets/experimental-previews/manifest.json",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "81d2a13b402677a348e6fd4ae2a3703e0be32bf2",
+        "locator": "images[id=EX09]"
+      },
+      "generator": {
+        "provider": "ChatGPT ImageGen",
+        "model": null,
+        "generation_id": null
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-history-A",
+      "reference_id": "history-A",
+      "case_id": "iphone-front-reference",
+      "kind": "historical_observation",
+      "reviewer_type": "human",
+      "decision": "ACCEPT_DIRECTION",
+      "scope": "visual_direction",
+      "reason": "User accepted frontal visual direction; hardware unverified.",
+      "source": {
+        "path": "history/2026-10-19-approved-directions.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "6ad23d52b11cb5d66e56533d664073956d28456a",
+        "locator": "Reference A"
+      },
+      "generator": {
+        "provider": null,
+        "model": null,
+        "generation_id": null
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-history-B",
+      "reference_id": "history-B",
+      "case_id": "iphone-angled-reference",
+      "kind": "historical_observation",
+      "reviewer_type": "human",
+      "decision": "ACCEPT_DIRECTION",
+      "scope": "visual_direction",
+      "reason": "User accepted with rougher fiber texture and harder light than intended.",
+      "source": {
+        "path": "history/2026-10-19-approved-directions.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "6ad23d52b11cb5d66e56533d664073956d28456a",
+        "locator": "Reference B"
+      },
+      "generator": {
+        "provider": null,
+        "model": null,
+        "generation_id": null
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-history-D",
+      "reference_id": "history-D",
+      "case_id": "iphone-smoked-glass-experiment",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "REJECT",
+      "scope": "visual_direction",
+      "reason": "Strong diagonal daylight instead of soft overhead; not PASS.",
+      "source": {
+        "path": "history/2026-10-19-approved-directions.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "6ad23d52b11cb5d66e56533d664073956d28456a",
+        "locator": "Reference D"
+      },
+      "generator": {
+        "provider": null,
+        "model": null,
+        "generation_id": null
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-history-S",
+      "reference_id": "history-S",
+      "case_id": "pair-suspended-reference",
+      "kind": "historical_observation",
+      "reviewer_type": "human",
+      "decision": "ACCEPT_DIRECTION",
+      "scope": "visual_direction",
+      "reason": "User approved revised floorless direction; exact geometry and effective prompt unverified.",
+      "source": {
+        "path": "history/2026-10-19-approved-directions.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "6ad23d52b11cb5d66e56533d664073956d28456a",
+        "locator": "Reference S"
+      },
+      "generator": {
+        "provider": null,
+        "model": null,
+        "generation_id": null
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-EX05",
+      "reference_id": "EX05",
+      "case_id": "iphone-grid-ivory-diagonal",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "PENDING",
+      "scope": "visual_direction",
+      "reason": "Retired 0% layout demo, not proof of hardware or fixture generation.",
+      "source": {
+        "path": "docs/DESIGN_DECISIONS.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "aaeac96598fed7682b89fd9a4196d75444fdce05",
+        "locator": "2026-11-25 catalog removals"
+      },
+      "generator": {
+        "provider": null,
+        "model": null,
+        "generation_id": null
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-EX06",
+      "reference_id": "EX06",
+      "case_id": "iphone-grid-ivory-diagonal-half-offset",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "REJECT",
+      "scope": "visual_direction",
+      "reason": "Incorrect horizontal width offset, not vertical half-length; superseded.",
+      "source": {
+        "path": "docs/DESIGN_DECISIONS.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "aaeac96598fed7682b89fd9a4196d75444fdce05",
+        "locator": "2026-11-25 catalog removals"
+      },
+      "generator": {
+        "provider": null,
+        "model": null,
+        "generation_id": null
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-EX07",
+      "reference_id": "EX07",
+      "case_id": "iphone-grid-ivory-low-oblique",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "REJECT",
+      "scope": "visual_direction",
+      "reason": "Only one phone rather than six; removed.",
+      "source": {
+        "path": "docs/DESIGN_DECISIONS.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "aaeac96598fed7682b89fd9a4196d75444fdce05",
+        "locator": "2026-11-25 catalog removals"
+      },
+      "generator": {
+        "provider": null,
+        "model": null,
+        "generation_id": null
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-EX08",
+      "reference_id": "EX08",
+      "case_id": "iphone-grid-lightgray-low-oblique",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "REJECT",
+      "scope": "visual_direction",
+      "reason": "Only one phone rather than six; removed.",
+      "source": {
+        "path": "docs/DESIGN_DECISIONS.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "aaeac96598fed7682b89fd9a4196d75444fdce05",
+        "locator": "2026-11-25 catalog removals"
+      },
+      "generator": {
+        "provider": null,
+        "model": null,
+        "generation_id": null
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-gen-2ef1b40f-854b-49cc-894e-dbe34fac7b92",
+      "reference_id": "gen-2ef1b40f-854b-49cc-894e-dbe34fac7b92",
+      "case_id": "surface-microcement-wall-floor",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "REJECT",
+      "scope": "historical_image_qa",
+      "reason": "Unexpected smartphone in empty architecture; effective prompt described phone.",
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "2ef1b40f-854b-49cc-894e-dbe34fac7b92"
+      },
+      "generator": {
+        "provider": "ChatGPT GPT Image",
+        "model": null,
+        "generation_id": "2ef1b40f-854b-49cc-894e-dbe34fac7b92"
+      },
+      "prompt_fidelity": "PROMPT_DRIFT",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-gen-59ce4cc7-3e99-4d0a-abbf-493d7a9f3fa2",
+      "reference_id": "gen-59ce4cc7-3e99-4d0a-abbf-493d7a9f3fa2",
+      "case_id": "surface-microcement-wall-floor",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "REJECT",
+      "scope": "historical_image_qa",
+      "reason": "Coarse stone-like surfaces, strong diagonal light, extra right slab.",
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "59ce4cc7-3e99-4d0a-abbf-493d7a9f3fa2"
+      },
+      "generator": {
+        "provider": "ChatGPT GPT Image",
+        "model": null,
+        "generation_id": "59ce4cc7-3e99-4d0a-abbf-493d7a9f3fa2"
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-gen-0eabcf11-7523-4ab4-9fd7-07b6bd5e34f9",
+      "reference_id": "gen-0eabcf11-7523-4ab4-9fd7-07b6bd5e34f9",
+      "case_id": "surface-microcement-wall-floor",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "REJECT",
+      "scope": "historical_image_qa",
+      "reason": "Large veined slab and diagonal light persisted.",
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "0eabcf11-7523-4ab4-9fd7-07b6bd5e34f9"
+      },
+      "generator": {
+        "provider": "ChatGPT GPT Image",
+        "model": null,
+        "generation_id": "0eabcf11-7523-4ab4-9fd7-07b6bd5e34f9"
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-gen-97d492a9-b492-4fcd-ae46-8d0aa4787211",
+      "reference_id": "gen-97d492a9-b492-4fcd-ae46-8d0aa4787211",
+      "case_id": "surface-microcement-wall-floor",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "REJECT",
+      "scope": "historical_image_qa",
+      "reason": "Recessed corner and right partition persisted.",
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "97d492a9-b492-4fcd-ae46-8d0aa4787211"
+      },
+      "generator": {
+        "provider": "ChatGPT GPT Image",
+        "model": null,
+        "generation_id": "97d492a9-b492-4fcd-ae46-8d0aa4787211"
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-gen-6fa167ab-7d12-4a67-8d54-30e41c747014",
+      "reference_id": "gen-6fa167ab-7d12-4a67-8d54-30e41c747014",
+      "case_id": "surface-microcement-wall-floor",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "REJECT",
+      "scope": "historical_image_qa",
+      "reason": "Same right-hand slab and coarse texture persisted.",
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "6fa167ab-7d12-4a67-8d54-30e41c747014"
+      },
+      "generator": {
+        "provider": "ChatGPT GPT Image",
+        "model": null,
+        "generation_id": "6fa167ab-7d12-4a67-8d54-30e41c747014"
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-gen-eb4be426-e37b-4a96-a5c7-51bd5c4c5799",
+      "reference_id": "gen-eb4be426-e37b-4a96-a5c7-51bd5c4c5799",
+      "case_id": "surface-carrara-marble",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "REJECT",
+      "scope": "historical_image_qa",
+      "reason": "Generic gray concrete instead of Carrara.",
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "eb4be426-e37b-4a96-a5c7-51bd5c4c5799"
+      },
+      "generator": {
+        "provider": "ChatGPT GPT Image",
+        "model": null,
+        "generation_id": "eb4be426-e37b-4a96-a5c7-51bd5c4c5799"
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-gen-1d2c237a-0b0a-409f-a2ea-e2f209ebf64f",
+      "reference_id": "gen-1d2c237a-0b0a-409f-a2ea-e2f209ebf64f",
+      "case_id": "surface-microcement-wall-floor",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "REJECT",
+      "scope": "historical_image_qa",
+      "reason": "Same left-lit corner and projecting slab.",
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "1d2c237a-0b0a-409f-a2ea-e2f209ebf64f"
+      },
+      "generator": {
+        "provider": "ChatGPT GPT Image",
+        "model": null,
+        "generation_id": "1d2c237a-0b0a-409f-a2ea-e2f209ebf64f"
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-gen-ad692e82-ae8a-48d1-bce5-163856cb01ae",
+      "reference_id": "gen-ad692e82-ae8a-48d1-bce5-163856cb01ae",
+      "case_id": "surface-microcement-wall-floor",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "REJECT",
+      "scope": "historical_image_qa",
+      "reason": "Warm plaster, diagonal light and right recess.",
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "ad692e82-ae8a-48d1-bce5-163856cb01ae"
+      },
+      "generator": {
+        "provider": "ChatGPT GPT Image",
+        "model": null,
+        "generation_id": "ad692e82-ae8a-48d1-bce5-163856cb01ae"
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-gen-df9495d7-e6f0-4feb-a42e-40a925813396",
+      "reference_id": "gen-df9495d7-e6f0-4feb-a42e-40a925813396",
+      "case_id": "surface-fiber-cement-wall",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "REJECT",
+      "scope": "historical_image_qa",
+      "reason": "Plaster-like wall, missing joint, too much floor and strong sun.",
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "df9495d7-e6f0-4feb-a42e-40a925813396"
+      },
+      "generator": {
+        "provider": "ChatGPT GPT Image",
+        "model": null,
+        "generation_id": "df9495d7-e6f0-4feb-a42e-40a925813396"
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-gen-5236267e-99f4-4a09-b814-3dd48ba93c68",
+      "reference_id": "gen-5236267e-99f4-4a09-b814-3dd48ba93c68",
+      "case_id": "surface-carrara-marble",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "REJECT",
+      "scope": "historical_image_qa",
+      "reason": "Missing marble veins; external window/foliage.",
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "5236267e-99f4-4a09-b814-3dd48ba93c68"
+      },
+      "generator": {
+        "provider": "ChatGPT GPT Image",
+        "model": null,
+        "generation_id": "5236267e-99f4-4a09-b814-3dd48ba93c68"
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-gen-b3599b5c-a30c-46a9-8041-8c12bada704d",
+      "reference_id": "gen-b3599b5c-a30c-46a9-8041-8c12bada704d",
+      "case_id": "surface-graphite-marble",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "REJECT",
+      "scope": "historical_image_qa",
+      "reason": "Pale plaster, window and greenery.",
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "b3599b5c-a30c-46a9-8041-8c12bada704d"
+      },
+      "generator": {
+        "provider": "ChatGPT GPT Image",
+        "model": null,
+        "generation_id": "b3599b5c-a30c-46a9-8041-8c12bada704d"
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-gen-75ee0326-1c70-4b0b-b44a-8c42ea7695a8",
+      "reference_id": "gen-75ee0326-1c70-4b0b-b44a-8c42ea7695a8",
+      "case_id": "surface-graphite-marble",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "REJECT",
+      "scope": "historical_image_qa",
+      "reason": "Generic light gray room, no dark marble/low-key light.",
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "75ee0326-1c70-4b0b-b44a-8c42ea7695a8"
+      },
+      "generator": {
+        "provider": "ChatGPT GPT Image",
+        "model": null,
+        "generation_id": "75ee0326-1c70-4b0b-b44a-8c42ea7695a8"
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-gen-e8c76f6b-7a2b-4bda-b359-bf5681edc125",
+      "reference_id": "gen-e8c76f6b-7a2b-4bda-b359-bf5681edc125",
+      "case_id": "surface-graphite-marble",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "REJECT",
+      "scope": "historical_image_qa",
+      "reason": "Warm plaster, outdoor foliage and strong light, no graphite or veins.",
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "e8c76f6b-7a2b-4bda-b359-bf5681edc125"
+      },
+      "generator": {
+        "provider": "ChatGPT GPT Image",
+        "model": null,
+        "generation_id": "e8c76f6b-7a2b-4bda-b359-bf5681edc125"
+      },
+      "prompt_fidelity": "PROMPT_UNVERIFIED",
+      "criterion_scores": null,
+      "comparable": false
+    },
+    {
+      "id": "legacy-history-batch-collage",
+      "reference_id": "history-batch-collage",
+      "case_id": "iphone-front-reference",
+      "kind": "historical_observation",
+      "reviewer_type": "legacy_unknown",
+      "decision": "REJECT",
+      "scope": "historical_batch_aggregate",
+      "reason": "Four separate calls produced four-panel collages; tool-facing descriptions requested collages. Aggregate record, not four individually verified trials.",
+      "source": {
+        "path": "history/2026-10-19-prompt-drift-regression.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "0299afb94d5d365a03a23cb3840c5baa02062273",
+        "locator": "Observation (4/4 collages; aggregate)"
+      },
+      "generator": {
+        "provider": "ChatGPT image tool",
+        "model": null,
+        "generation_id": null
+      },
+      "prompt_fidelity": "PROMPT_DRIFT",
+      "criterion_scores": null,
+      "comparable": false
+    }
+  ]
+}
