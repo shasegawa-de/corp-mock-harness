@@ -1,0 +1,532 @@
+{
+  "schema_version": 1,
+  "source_commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+  "description": "Index to original asset manifests/history, no image duplication. Tracked asset pointers are pinned; missing originals stay unavailable.",
+  "references": [
+    {
+      "id": "MR2",
+      "case_id": "surface-graphite-marble",
+      "kind": "approved_direction",
+      "asset": {
+        "path": "assets/architectural-surfaces/graphite-marble-gptimage.png",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "6760b2d09f818acab64fbd9a739972cb117113c8"
+      },
+      "source": {
+        "path": "assets/architectural-surfaces/approved-manifest.json",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "08280dff7caf00e433a0c2f0b0dfb551a0dd095c",
+        "locator": "images[id=MR2] and review_status"
+      },
+      "availability": "tracked",
+      "sha256": "d1028bf94f15b01e8b00d467aa8db29b06f92644d8de3fa41d60f9bdffb09a0d",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "TX1",
+      "case_id": "surface-microcement-wall-floor",
+      "kind": "approved_direction",
+      "asset": {
+        "path": "assets/architectural-surfaces/microcement-wall-floor-gptimage.png",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "f5bb484b23b21f3b3644ead8b373cb5d62772246"
+      },
+      "source": {
+        "path": "assets/architectural-surfaces/approved-manifest.json",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "08280dff7caf00e433a0c2f0b0dfb551a0dd095c",
+        "locator": "images[id=TX1] and review_status"
+      },
+      "availability": "tracked",
+      "sha256": "91b68998912158fff8399e2d6a255a5651215b7422e9597c22ffced0e4d03c87",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "TX2",
+      "case_id": "surface-fiber-cement-wall",
+      "kind": "approved_direction",
+      "asset": {
+        "path": "assets/architectural-surfaces/fiber-cement-wall-gptimage.png",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "110ba8bcafc6b2bed405fed295cfe3b31f477430"
+      },
+      "source": {
+        "path": "assets/architectural-surfaces/approved-manifest.json",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "08280dff7caf00e433a0c2f0b0dfb551a0dd095c",
+        "locator": "images[id=TX2] and review_status"
+      },
+      "availability": "tracked",
+      "sha256": "ae65db18ac7f9de706a485e24397f92bf879f3ae4667b8fc5919b626dc4324e0",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "MR1",
+      "case_id": "surface-carrara-marble",
+      "kind": "approved_direction",
+      "asset": {
+        "path": "assets/architectural-surfaces/carrara-marble-wall-floor-gptimage.png",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "c93a259674f3244c19ae5eff70ef975856c40be8"
+      },
+      "source": {
+        "path": "assets/architectural-surfaces/approved-manifest.json",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "08280dff7caf00e433a0c2f0b0dfb551a0dd095c",
+        "locator": "images[id=MR1] and review_status"
+      },
+      "availability": "tracked",
+      "sha256": "d3435428cf2af65b783ad280cea9d01a4af0f71cf561f12ff70e58bd745073a1",
+      "dimensions": {
+        "width": 1672,
+        "height": 940
+      }
+    },
+    {
+      "id": "MM1",
+      "case_id": "two-macs-side-by-side",
+      "kind": "approved_direction",
+      "asset": {
+        "path": "assets/macbook-pair/mm1-adopted-v5.jpg",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "766a9023f758f6be328e80172429ef12b549ac09"
+      },
+      "source": {
+        "path": "assets/macbook-pair/generation-manifest.json",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "5d7f5782fb75b8ec8644b7daac9d7c44bcb861c5",
+        "locator": "images[id=MM1]"
+      },
+      "availability": "tracked",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "MM2",
+      "case_id": "two-macs-depth-staggered",
+      "kind": "candidate",
+      "asset": {
+        "path": "assets/macbook-pair/candidates/mm2-float-natural-wall-v3.jpg",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "6e3581478b3bb9f06bc28a4c1ba6fa98e04a0dbc"
+      },
+      "source": {
+        "path": "assets/macbook-pair/generation-manifest.json",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "5d7f5782fb75b8ec8644b7daac9d7c44bcb861c5",
+        "locator": "images[id=MM2]"
+      },
+      "availability": "tracked",
+      "dimensions": {
+        "width": 1648,
+        "height": 927
+      }
+    },
+    {
+      "id": "EX01",
+      "case_id": "mac-offwhite-high-oblique",
+      "kind": "candidate",
+      "asset": {
+        "path": "assets/experimental-previews/exp-mock-01.jpg",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "f8c13a50a4839df985d1d3ed3134e58175081b3c"
+      },
+      "source": {
+        "path": "assets/experimental-previews/manifest.json",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "81d2a13b402677a348e6fd4ae2a3703e0be32bf2",
+        "locator": "images[id=EX01]"
+      },
+      "availability": "tracked"
+    },
+    {
+      "id": "EX02",
+      "case_id": "mac-offwhite-low-side",
+      "kind": "candidate",
+      "asset": {
+        "path": "assets/experimental-previews/exp-mock-02.jpg",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "dceb232117206c1da7f13c8d05e5cbd55b56651c"
+      },
+      "source": {
+        "path": "assets/experimental-previews/manifest.json",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "81d2a13b402677a348e6fd4ae2a3703e0be32bf2",
+        "locator": "images[id=EX02]"
+      },
+      "availability": "tracked"
+    },
+    {
+      "id": "EX03",
+      "case_id": "mac-walnut-chair-sun",
+      "kind": "candidate",
+      "asset": {
+        "path": "assets/experimental-previews/exp-mock-03.jpg",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "230e73d24e7af35cbc5edbdc3ac150754e09240f"
+      },
+      "source": {
+        "path": "assets/experimental-previews/manifest.json",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "81d2a13b402677a348e6fd4ae2a3703e0be32bf2",
+        "locator": "images[id=EX03]"
+      },
+      "availability": "tracked"
+    },
+    {
+      "id": "EX04",
+      "case_id": "mac-walnut-chair-soft",
+      "kind": "rejected",
+      "asset": {
+        "path": "assets/experimental-previews/exp-mock-04.jpg",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "41aad349eaddc17c942e6709d2b3149d3ef62c12"
+      },
+      "source": {
+        "path": "assets/experimental-previews/manifest.json",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "81d2a13b402677a348e6fd4ae2a3703e0be32bf2",
+        "locator": "images[id=EX04]"
+      },
+      "availability": "tracked"
+    },
+    {
+      "id": "EX09",
+      "case_id": "iphone-grid-ivory-detail-vertical-half-offset",
+      "kind": "candidate",
+      "asset": {
+        "path": "assets/experimental-previews/exp-mock-09.jpg",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "92bb93e7cba6d7106a211ba2fcd65309ddadbf71"
+      },
+      "source": {
+        "path": "assets/experimental-previews/manifest.json",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "81d2a13b402677a348e6fd4ae2a3703e0be32bf2",
+        "locator": "images[id=EX09]"
+      },
+      "availability": "tracked",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "history-A",
+      "case_id": "iphone-front-reference",
+      "kind": "approved_direction",
+      "asset": null,
+      "source": {
+        "path": "history/2026-10-19-approved-directions.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "6ad23d52b11cb5d66e56533d664073956d28456a",
+        "locator": "Reference A"
+      },
+      "availability": "not_tracked"
+    },
+    {
+      "id": "history-B",
+      "case_id": "iphone-angled-reference",
+      "kind": "approved_direction",
+      "asset": null,
+      "source": {
+        "path": "history/2026-10-19-approved-directions.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "6ad23d52b11cb5d66e56533d664073956d28456a",
+        "locator": "Reference B"
+      },
+      "availability": "not_tracked"
+    },
+    {
+      "id": "history-D",
+      "case_id": "iphone-smoked-glass-experiment",
+      "kind": "rejected",
+      "asset": null,
+      "source": {
+        "path": "history/2026-10-19-approved-directions.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "6ad23d52b11cb5d66e56533d664073956d28456a",
+        "locator": "Reference D"
+      },
+      "availability": "not_tracked"
+    },
+    {
+      "id": "history-S",
+      "case_id": "pair-suspended-reference",
+      "kind": "approved_direction",
+      "asset": null,
+      "source": {
+        "path": "history/2026-10-19-approved-directions.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "6ad23d52b11cb5d66e56533d664073956d28456a",
+        "locator": "Reference S"
+      },
+      "availability": "not_tracked"
+    },
+    {
+      "id": "EX05",
+      "case_id": "iphone-grid-ivory-diagonal",
+      "kind": "retired",
+      "asset": {
+        "path": "assets/experimental-previews/exp-mock-05.jpg",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1cb1852f2b05551a2348557f7e5180cb0d7296a4"
+      },
+      "source": {
+        "path": "docs/DESIGN_DECISIONS.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "aaeac96598fed7682b89fd9a4196d75444fdce05",
+        "locator": "2026-11-25 catalog removals"
+      },
+      "availability": "tracked",
+      "retired": true
+    },
+    {
+      "id": "EX06",
+      "case_id": "iphone-grid-ivory-diagonal-half-offset",
+      "kind": "retired",
+      "asset": {
+        "path": "assets/experimental-previews/exp-mock-06.jpg",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "e298f3c3765f79b3e63d4d5a078abe5a682f610c"
+      },
+      "source": {
+        "path": "docs/DESIGN_DECISIONS.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "aaeac96598fed7682b89fd9a4196d75444fdce05",
+        "locator": "2026-11-25 catalog removals"
+      },
+      "availability": "tracked",
+      "retired": true
+    },
+    {
+      "id": "EX07",
+      "case_id": "iphone-grid-ivory-low-oblique",
+      "kind": "retired",
+      "asset": {
+        "path": "assets/experimental-previews/exp-mock-07.jpg",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "c3d2e485141021896b2c3475c30e311c0f3757f7"
+      },
+      "source": {
+        "path": "docs/DESIGN_DECISIONS.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "aaeac96598fed7682b89fd9a4196d75444fdce05",
+        "locator": "2026-11-25 catalog removals"
+      },
+      "availability": "tracked",
+      "retired": true
+    },
+    {
+      "id": "EX08",
+      "case_id": "iphone-grid-lightgray-low-oblique",
+      "kind": "retired",
+      "asset": {
+        "path": "assets/experimental-previews/exp-mock-08.jpg",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "00f7802f753e88ed717d08146fa4dec828c5b854"
+      },
+      "source": {
+        "path": "docs/DESIGN_DECISIONS.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "aaeac96598fed7682b89fd9a4196d75444fdce05",
+        "locator": "2026-11-25 catalog removals"
+      },
+      "availability": "tracked",
+      "retired": true
+    },
+    {
+      "id": "gen-2ef1b40f-854b-49cc-894e-dbe34fac7b92",
+      "case_id": "surface-microcement-wall-floor",
+      "kind": "rejected",
+      "asset": null,
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "2ef1b40f-854b-49cc-894e-dbe34fac7b92"
+      },
+      "availability": "not_tracked"
+    },
+    {
+      "id": "gen-59ce4cc7-3e99-4d0a-abbf-493d7a9f3fa2",
+      "case_id": "surface-microcement-wall-floor",
+      "kind": "rejected",
+      "asset": null,
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "59ce4cc7-3e99-4d0a-abbf-493d7a9f3fa2"
+      },
+      "availability": "not_tracked"
+    },
+    {
+      "id": "gen-0eabcf11-7523-4ab4-9fd7-07b6bd5e34f9",
+      "case_id": "surface-microcement-wall-floor",
+      "kind": "rejected",
+      "asset": null,
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "0eabcf11-7523-4ab4-9fd7-07b6bd5e34f9"
+      },
+      "availability": "not_tracked"
+    },
+    {
+      "id": "gen-97d492a9-b492-4fcd-ae46-8d0aa4787211",
+      "case_id": "surface-microcement-wall-floor",
+      "kind": "rejected",
+      "asset": null,
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "97d492a9-b492-4fcd-ae46-8d0aa4787211"
+      },
+      "availability": "not_tracked"
+    },
+    {
+      "id": "gen-6fa167ab-7d12-4a67-8d54-30e41c747014",
+      "case_id": "surface-microcement-wall-floor",
+      "kind": "rejected",
+      "asset": null,
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "6fa167ab-7d12-4a67-8d54-30e41c747014"
+      },
+      "availability": "not_tracked"
+    },
+    {
+      "id": "gen-eb4be426-e37b-4a96-a5c7-51bd5c4c5799",
+      "case_id": "surface-carrara-marble",
+      "kind": "rejected",
+      "asset": null,
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "eb4be426-e37b-4a96-a5c7-51bd5c4c5799"
+      },
+      "availability": "not_tracked"
+    },
+    {
+      "id": "gen-1d2c237a-0b0a-409f-a2ea-e2f209ebf64f",
+      "case_id": "surface-microcement-wall-floor",
+      "kind": "rejected",
+      "asset": null,
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "1d2c237a-0b0a-409f-a2ea-e2f209ebf64f"
+      },
+      "availability": "not_tracked"
+    },
+    {
+      "id": "gen-ad692e82-ae8a-48d1-bce5-163856cb01ae",
+      "case_id": "surface-microcement-wall-floor",
+      "kind": "rejected",
+      "asset": null,
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "ad692e82-ae8a-48d1-bce5-163856cb01ae"
+      },
+      "availability": "not_tracked"
+    },
+    {
+      "id": "gen-df9495d7-e6f0-4feb-a42e-40a925813396",
+      "case_id": "surface-fiber-cement-wall",
+      "kind": "rejected",
+      "asset": null,
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "df9495d7-e6f0-4feb-a42e-40a925813396"
+      },
+      "availability": "not_tracked"
+    },
+    {
+      "id": "gen-5236267e-99f4-4a09-b814-3dd48ba93c68",
+      "case_id": "surface-carrara-marble",
+      "kind": "rejected",
+      "asset": null,
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "5236267e-99f4-4a09-b814-3dd48ba93c68"
+      },
+      "availability": "not_tracked"
+    },
+    {
+      "id": "gen-b3599b5c-a30c-46a9-8041-8c12bada704d",
+      "case_id": "surface-graphite-marble",
+      "kind": "rejected",
+      "asset": null,
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "b3599b5c-a30c-46a9-8041-8c12bada704d"
+      },
+      "availability": "not_tracked"
+    },
+    {
+      "id": "gen-75ee0326-1c70-4b0b-b44a-8c42ea7695a8",
+      "case_id": "surface-graphite-marble",
+      "kind": "rejected",
+      "asset": null,
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "75ee0326-1c70-4b0b-b44a-8c42ea7695a8"
+      },
+      "availability": "not_tracked"
+    },
+    {
+      "id": "gen-e8c76f6b-7a2b-4bda-b359-bf5681edc125",
+      "case_id": "surface-graphite-marble",
+      "kind": "rejected",
+      "asset": null,
+      "source": {
+        "path": "docs/IMAGE_GAP_AUDIT.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "1441c02dd304227bde22b65c314083f32de669a4",
+        "locator": "e8c76f6b-7a2b-4bda-b359-bf5681edc125"
+      },
+      "availability": "not_tracked"
+    },
+    {
+      "id": "history-batch-collage",
+      "case_id": "iphone-front-reference",
+      "kind": "rejected",
+      "asset": null,
+      "source": {
+        "path": "history/2026-10-19-prompt-drift-regression.md",
+        "commit": "79ace17f1a70bcc75305aee14249515a1b03b4c7",
+        "git_blob": "0299afb94d5d365a03a23cb3840c5baa02062273",
+        "locator": "Observation (4/4 collages; aggregate)"
+      },
+      "availability": "not_tracked"
+    }
+  ]
+}
