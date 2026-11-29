@@ -64,3 +64,14 @@ Evals自体は外部通信・課金なし。生成もAI judge APIも別途明示
 ## 参考
 - Anthropic: [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)（task/trial/grader/outcome、コード・モデル・人間評価、capability/regression）
 - Canva: [Introducing Canva Research](https://www.canva.com/newsroom/news/introducing-canva-research/)（専門デザイナー・ユーザー研究による品質基準、評価モデル、head-to-head human review）
+
+## 新規参照・回帰条件の蓄積
+新規参照は `evals/references/records/<id>.json`、新規回帰は `evals/regressions/records/<id>.json` に追記する。元の試行・レビューをIDで参照し、別の画像バイナリや採点表を重複保存しない。例（以下は構造例、実績ではない）:
+
+```json
+{"schema_version":1,"id":"ref-001","case_id":"iphone-front-reference","kind":"approved_direction","trial_id":"trial-001","review_id":"review-001-human","note":"人間が構図方向を採用。実機精度未確認。"}
+```
+```json
+{"schema_version":1,"id":"R008-example","reference_ids":[],"case_ids":["iphone-front-reference"],"checks":["screens"],"prevention":"白画面にUIを追加しない。実画像を確認。","code_coverage":[],"visual_retest":"PENDING","trial_ids":["trial-002"],"review_ids":["review-002-ai"]}
+```
+`node evals/cli.mjs add-reference FILE.json` / `add-regression FILE.json` で記録。参照・回帰とも既存trial/reviewの実在、判定根拠が必要。回帰のvisual_retestをPASSにする場合は別途再評価試行を参照し、CI通過だけを根拠にしない。比較は同一人間評価者のカバレッジも報告する。

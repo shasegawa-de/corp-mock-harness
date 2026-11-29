@@ -37,9 +37,9 @@ export function load(root){
  const rubrics=new Map(),datasets=new Map();
  for(const f of rubricFiles){const r=j(root,'evals/rubrics/'+f),key=r.id+'@'+r.version;ok(!rubrics.has(key),'Duplicate rubric version');rubrics.set(key,r);}
  for(const f of datasetFiles){const d=j(root,'evals/datasets/'+f),key=d.id+'@'+d.version;ok(!datasets.has(key),'Duplicate dataset version');datasets.set(key,d);}
- const references=j(root,'evals/references/legacy.v1.json').references;
+ const references=[...j(root,'evals/references/legacy.v1.json').references,...rows(root,'evals/references/records')];
  const legacy=j(root,'evals/results/legacy.v1.json').observations;
- const regressions=j(root,'evals/regressions/legacy.v1.json').regressions;
+ const regressions=[...j(root,'evals/regressions/legacy.v1.json').regressions,...rows(root,'evals/regressions/records')];
  return {root,rubrics,datasets,references,legacy,regressions,trials:rows(root,'evals/results/trials'),reviews:rows(root,'evals/results/reviews')};
 }
 function getCase(db,t){const dataset=db.datasets.get(t.dataset);ok(dataset,'Unknown dataset '+t.dataset);const c=dataset.cases.find(x=>x.id===t.case_id);ok(c,'Unknown case '+t.case_id);ok(c.rubric===t.rubric,'Trial rubric must match case');const rubric=db.rubrics.get(t.rubric);ok(rubric,'Unknown rubric');return {c,rubric};}
@@ -159,7 +159,7 @@ export function validate(db,{pinned=true}={}){
  const old=unique(db.legacy,'historical observation');
  for(const ref of db.references){
   ok(cases.has(ref.case_id),'Reference case missing '+ref.id);
-  if(pinned){checkPinned(db.root,ref.source);if(ref.availability==='tracked')checkPinned(db.root,ref.asset);}
+  if(ref.trial_id===undefined&&pinned){checkPinned(db.root,ref.source);if(ref.availability==='tracked')checkPinned(db.root,ref.asset);}
  }
  for(const x of old.values()){
   ok(refs.has(x.reference_id)&&cases.has(x.case_id)&&x.comparable===false&&x.criterion_scores===null,'Historical records cannot masquerade as scored trials');
@@ -178,6 +178,21 @@ export function validate(db,{pinned=true}={}){
   const t=trials.get(r.trial_id);ok(t,'Review has no trial '+r.id);validateReview(db,r,t);
   ok(Date.parse(r.created_at)>=Date.parse(t.created_at),'Review predates trial '+r.id);
   if(r.supersedes_review_id!==null){const prior=reviews.get(r.supersedes_review_id);ok(prior&&prior.trial_id===r.trial_id&&prior.evaluator.type===r.evaluator.type&&prior.evaluator.id===r.evaluator.id&&Date.parse(prior.created_at)<Date.parse(r.created_at),'Invalid review supersession '+r.id);}
+ }
+ for(const ref of db.references.filter(x=>x.trial_id!==undefined)){
+  checkFields(ref,['schema_version','id','case_id','kind','trial_id','review_id','note'],'new reference');
+  ok(ref.schema_version===1&&one(ref.kind,['approved_direction','quality_approved','rejected','candidate'])&&str(ref.note),'Invalid reference '+ref.id);
+  const t=trials.get(ref.trial_id),r=reviews.get(ref.review_id);
+  ok(t&&t.case_id===ref.case_id&&r&&r.trial_id===t.id,'Reference has no matching trial/review '+ref.id);
+  if(ref.kind==='approved_direction')ok(r.evaluator.type==='human'&&r.decision==='ACCEPT_DIRECTION','Direction reference requires explicit human acceptance');
+  if(ref.kind==='quality_approved')ok(r.evaluator.type==='human'&&r.decision==='APPROVE_QUALITY'&&verdict(db,t).approval==='QUALITY_APPROVED','Quality reference requires full current gate');
+  if(ref.kind==='rejected')ok(r.decision==='REJECT'||r.checks.some(x=>x.status==='REJECT'),'Rejected reference requires recorded rejection');
+ }
+ for(const r of db.regressions.filter(x=>x.trial_ids!==undefined)){
+  checkFields(r,['schema_version','id','reference_ids','case_ids','checks','prevention','code_coverage','visual_retest','trial_ids','review_ids'],'new regression');
+  ok(r.schema_version===1&&str(r.prevention)&&Array.isArray(r.trial_ids)&&r.trial_ids.length>0&&Array.isArray(r.review_ids)&&one(r.visual_retest,['PENDING','PASS','REJECT','UNVERIFIED']),'Invalid regression '+r.id);
+  ok(r.trial_ids.every(x=>trials.has(x))&&r.review_ids.every(x=>reviews.has(x)&&r.trial_ids.includes(reviews.get(x).trial_id)),'Unknown regression trial/review');
+  ok(r.trial_ids.some(x=>trials.get(x).input.fidelity==='PROMPT_DRIFT'||trials.get(x).outcome.status==='generation_failed')||r.review_ids.some(x=>reviews.get(x).checks.some(y=>y.status==='REJECT')),'Regression requires observed failure');
  }
  return {datasets:db.datasets.size,cases:[...db.datasets.values()].reduce((n,d)=>n+d.cases.length,0),rubrics:db.rubrics.size,references:refs.size,historical_observations:old.size,regressions:db.regressions.length,trials:trials.size,reviews:reviews.size};
 }
@@ -238,25 +253,34 @@ export function benchmark(db){
   if(g.cost_usd!==null){m.cost_usd_known_total+=g.cost_usd;m.cost_known_n++;}
   if(g.latency_ms!==null){m.latency_ms_known_total+=g.latency_ms;m.latency_known_n++;}
   for(const [k,reviews] of by){
-   if(!m.graders.has(k))m.graders.set(k,{evaluator:JSON.parse(k),reviewed_trials:0,craft_scored_trials:0,craft_sum:0,ambiguous_multiple_reviews:0});
+   if(!m.graders.has(k))m.graders.set(k,{evaluator:JSON.parse(k),reviewed_trials:0,craft_scored_trials:0,craft_sum:0,hard_pass:0,hard_reject:0,hard_unverified:0,ambiguous_multiple_reviews:0});
    const a=m.graders.get(k);a.reviewed_trials++;
-   if(reviews.length!==1){a.ambiguous_multiple_reviews++;continue;}
+   if(reviews.length!==1){a.ambiguous_multiple_reviews++;a.hard_unverified++;continue;}
+   const {c,rubric}=getCase(db,t);
+   const applicableHard=rubric.criteria.filter(x=>x.kind==='hard'&&applicable(c,x,t)&&x.method===(reviews[0].evaluator.type==='code'?'code':'visual'));
+   const statuses=applicableHard.map(cr=>reviews[0].checks.find(x=>x.criterion_id===cr.id)?.status);
+   if(statuses.includes('REJECT'))a.hard_reject++;
+   else if(statuses.length&&statuses.every(x=>x==='PASS'))a.hard_pass++;
+   else a.hard_unverified++;
    const score=reviews[0].checks.find(x=>x.criterion_id==='craft'&&x.status==='PASS')?.score;
    if(Number.isInteger(score)){a.craft_sum+=score;a.craft_scored_trials++;}
   }
  }
  const output=[...groups.values()].map(g=>{
   const models=[...g.models.values()].map(m=>({...m,graders:[...m.graders.values()].map(a=>({...a,mean_craft:a.craft_scored_trials?a.craft_sum/a.craft_scored_trials:null}))}));
-  const eligible=models.length>=2&&models.every(m=>m.attempts>=3&&m.attempts===models[0].attempts&&m.visual_unverified===0&&m.transport_drift===0);
-  return {condition:g.condition,models,comparison_ready:eligible,warning:eligible?'Descriptive comparison only; not statistical significance. Inspect matched grader coverage.':'Insufficient comparable evaluated attempts or unresolved drift; no ranking.'};
+  const sharedHuman=models[0]?.graders.filter(a=>a.evaluator[0]==='human'&&a.hard_unverified===0&&a.reviewed_trials===models[0].attempts).filter(a=>models.every(m=>m.graders.some(b=>stable(b.evaluator)===stable(a.evaluator)&&b.hard_unverified===0&&b.reviewed_trials===m.attempts)))??[];
+  const eligible=models.length>=2&&sharedHuman.length>0&&models.every(m=>m.attempts>=3&&m.attempts===models[0].attempts&&m.visual_unverified===0&&m.transport_drift===0);
+  return {condition:g.condition,models,matched_human_evaluators:sharedHuman.map(x=>x.evaluator),comparison_ready:eligible,warning:eligible?'Descriptive comparison only; not statistical significance. Inspect matched grader coverage.':'Insufficient comparable evaluated attempts or unresolved drift; no ranking.'};
  });
  return {schema_version:1,protocol:'paired-model-comparison-v1',legacy_excluded:db.legacy.length,excluded,groups:output,status:output.length?'DESCRIPTIVE_ONLY':'NO_COMPARABLE_TRIALS'};
 }
 export function appendRecord(db,kind,record){
- ok(kind==='trial'||kind==='review','Invalid record kind');
- const next={...db,[kind==='trial'?'trials':'reviews']:[...(kind==='trial'?db.trials:db.reviews),record]};
+ ok(['trial','review','reference','regression'].includes(kind),'Invalid record kind');
+ const types={trial:['trials','evals/results/trials'],review:['reviews','evals/results/reviews'],reference:['references','evals/references/records'],regression:['regressions','evals/regressions/records']};
+ const [key,path]=types[kind];
+ const next={...db,[key]:[...db[key],record]};
  validate(next);
- const folder=join(db.root,'evals/results',kind==='trial'?'trials':'reviews');mkdirSync(folder,{recursive:true});
+ const folder=join(db.root,path);mkdirSync(folder,{recursive:true});
  writeFileSync(join(folder,record.id+'.json'),JSON.stringify(record,null,2)+'\n',{flag:'wx'});
 }
 

@@ -23,8 +23,8 @@ else if(cmd==='review-template'){
 }
 else if(cmd==='feedback'){print(feedback(db,trial(args[0])));}
 else if(cmd==='calibration'){validate(db);print(calibration(db));}
-else if(cmd==='add-trial'||cmd==='add-review'){
- if(args.length!==1)throw Error(cmd+' RECORD.json');const data=JSON.parse(readFileSync(args[0],'utf8'));appendRecord(db,cmd==='add-trial'?'trial':'review',data);print({recorded:data.id});
+else if(['add-trial','add-review','add-reference','add-regression'].includes(cmd)){
+ if(args.length!==1)throw Error(cmd+' RECORD.json');const data=JSON.parse(readFileSync(args[0],'utf8'));appendRecord(db,cmd.slice(4),data);print({recorded:data.id});
 }
 else if(cmd==='measure'){
  const [trialId,path,reviewId]=args;if(!reviewId)throw Error('measure TRIAL_ID IMAGE_FILE REVIEW_ID');
@@ -32,4 +32,4 @@ else if(cmd==='measure'){
 }
 else if(cmd==='status'){if(args.length!==1)throw Error('status TRIAL_ID');print(verdict(db,trial(args[0])));}
 else if(cmd==='benchmark'){validate(db);print(benchmark(db));}
-else throw Error('Commands: validate | template CASE_ID TRIAL_ID [DATASET@VERSION] | add-trial FILE | add-review FILE | inspect-image IMAGE | review-template TRIAL_ID REVIEW_ID human|ai EVALUATOR_ID VERSION [AI_MODEL] | measure TRIAL_ID IMAGE REVIEW_ID | status TRIAL_ID | feedback TRIAL_ID | calibration | benchmark');
+else throw Error('Commands: validate | template CASE_ID TRIAL_ID [DATASET@VERSION] | add-trial FILE | add-review FILE | add-reference FILE | add-regression FILE | inspect-image IMAGE | review-template TRIAL_ID REVIEW_ID human|ai EVALUATOR_ID VERSION [AI_MODEL] | measure TRIAL_ID IMAGE REVIEW_ID | status TRIAL_ID | feedback TRIAL_ID | calibration | benchmark');
