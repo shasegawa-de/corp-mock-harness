@@ -1,0 +1,35 @@
+name: Design Evals — offline validation
+on:
+  pull_request:
+    paths:
+      - 'evals/**'
+      - 'tests/design-evals.test.mjs'
+      - 'AGENTS.md'
+      - '.github/workflows/design-evals.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'evals/**'
+      - 'tests/design-evals.test.mjs'
+      - '.github/workflows/design-evals.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+      - name: Validate pinned sources and linked records
+        run: node evals/cli.mjs validate
+      - name: Test offline evaluation and failure loop
+        run: node --test tests/design-evals.test.mjs
+      - name: Print descriptive benchmark (no API)
+        run: node evals/cli.mjs benchmark
