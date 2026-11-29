@@ -9,6 +9,8 @@
     "rubric_version",
     "frozen_prompt_sha256",
     "generation_settings",
+    "generation_route",
+    "harness_commit",
     "evaluator_type",
     "evaluator_model",
     "evaluator_version"
@@ -29,6 +31,7 @@
     "Never pool human, AI or code-only scores; blind human comparisons to generator identity; calibrate AI judge against matched human evaluations; report disagreements.",
     "Report coverage and unknowns; exclude legacy observations and unknown model/version from model rankings.",
     "Minimum 3 trials is a provisional reporting threshold, not statistical significance or proof of superiority.",
-    "No generation or paid evaluation without explicit authorization."
+    "No generation or paid evaluation without explicit authorization.",
+    "comparison_ready requires at least two generators, balanced attempts, no unknown visual grades or drift, and minimum count; compare aesthetic scores only for matching grader identity/version and covered cases. No automatic ranking."
   ]
 }

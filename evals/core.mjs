@@ -123,6 +123,11 @@ export function validateReview(db,r,trial){
   ok(str(check.evidence)&&one(check.status,states),'Evidence/status required '+cr.id);
   ok(applies?check.status!=='NA':check.status==='NA','Incorrect applicability '+cr.id);
   ok(cr.method==='code'?e.type==='code':e.type!=='code','Wrong evaluator for '+cr.id);
+  if(cr.id==='aspect_ratio'&&check.status!=='UNVERIFIED'){
+   const im=trial.outcome.image,ratio=im.width/im.height;
+   const expected=Math.abs(ratio-rubric.aspect_ratio.target)<=rubric.aspect_ratio.absolute_tolerance?'PASS':'REJECT';
+   ok(e.id==='image-metadata'&&check.status===expected,'Metadata grade disagrees with recorded dimensions');
+  }
   if(cr.kind==='hard')ok(check.score===null,'Hard criterion cannot use aesthetic score');
   else if(check.status==='PASS')ok(Number.isInteger(check.score)&&check.score>=1&&check.score<=5,'Invalid aesthetic score');
   else ok(check.score===null,'Unverified/NA/rejected scores cannot be numeric');
@@ -223,7 +228,7 @@ export function benchmark(db){
   const list=activeReviews(db,t.id),by=new Map();
   for(const r of list){const e=r.evaluator,k=stable([e.type,e.id,e.model,e.version]);if(!by.has(k))by.set(k,[]);by.get(k).push(r);}
   // A fixed overall attempt population is separate from visual graders.
-  const g=t.generation,key=stable([t.dataset,t.case_id,t.rubric,t.input.frozen_prompt_sha256,g.route,g.settings]);
+  const g=t.generation,key=stable([t.dataset,t.case_id,t.rubric,t.input.frozen_prompt_sha256,g.route,g.harness_commit,g.settings]);
   if(!groups.has(key))groups.set(key,{condition:JSON.parse(key),models:new Map()});
   const models=groups.get(key).models,modelKey=stable([g.provider,g.model,g.model_version]);
   if(!models.has(modelKey))models.set(modelKey,{generator:JSON.parse(modelKey),attempts:0,generation_failed:0,visual_pass:0,visual_reject:0,visual_unverified:0,direction_only:0,quality_approved:0,transport_drift:0,cost_usd_known_total:0,cost_known_n:0,latency_ms_known_total:0,latency_known_n:0,graders:new Map()});
@@ -242,7 +247,7 @@ export function benchmark(db){
  }
  const output=[...groups.values()].map(g=>{
   const models=[...g.models.values()].map(m=>({...m,graders:[...m.graders.values()].map(a=>({...a,mean_craft:a.craft_scored_trials?a.craft_sum/a.craft_scored_trials:null}))}));
-  const eligible=models.length>=2&&models.every(m=>m.attempts>=3&&m.visual_unverified===0&&m.transport_drift===0);
+  const eligible=models.length>=2&&models.every(m=>m.attempts>=3&&m.attempts===models[0].attempts&&m.visual_unverified===0&&m.transport_drift===0);
   return {condition:g.condition,models,comparison_ready:eligible,warning:eligible?'Descriptive comparison only; not statistical significance. Inspect matched grader coverage.':'Insufficient comparable evaluated attempts or unresolved drift; no ranking.'};
  });
  return {schema_version:1,protocol:'paired-model-comparison-v1',legacy_excluded:db.legacy.length,excluded,groups:output,status:output.length?'DESCRIPTIVE_ONLY':'NO_COMPARABLE_TRIALS'};
@@ -250,7 +255,28 @@ export function benchmark(db){
 export function appendRecord(db,kind,record){
  ok(kind==='trial'||kind==='review','Invalid record kind');
  const next={...db,[kind==='trial'?'trials':'reviews']:[...(kind==='trial'?db.trials:db.reviews),record]};
- validate(next,{pinned:false});
+ validate(next);
  const folder=join(db.root,'evals/results',kind==='trial'?'trials':'reviews');mkdirSync(folder,{recursive:true});
  writeFileSync(join(folder,record.id+'.json'),JSON.stringify(record,null,2)+'\n',{flag:'wx'});
+}
+
+export function reviewTemplate(db,t,type,evaluatorId,model,version,reviewId,createdAt){
+ ok(type==='human'||type==='ai','Use measure for code reviews');const {c,rubric}=getCase(db,t);
+ return {schema_version:1,id:reviewId,trial_id:t.id,created_at:createdAt,evaluator:{type,id:evaluatorId,model:type==='ai'?model:null,version},checks:rubric.criteria.filter(x=>x.method==='visual').map(cr=>({criterion_id:cr.id,status:applicable(c,cr,t)?'UNVERIFIED':'NA',score:null,evidence:applicable(c,cr,t)?'Not yet assessed: replace with concrete observed evidence.':'Not applicable to this scene/reference set.',correction:null})),decision:'PENDING',decision_reason:'Draft; replace with actual decision rationale.',supersedes_review_id:null};
+}
+export function feedback(db,t){
+ const v=verdict(db,t),issues=activeReviews(db,t.id).flatMap(r=>r.checks.filter(x=>x.status==='REJECT'||x.status==='UNVERIFIED').map(x=>({review_id:r.id,evaluator_type:r.evaluator.type,criterion_id:x.criterion_id,status:x.status,evidence:x.evidence,correction:x.correction})));
+ return {trial_id:t.id,case_id:t.case_id,verdict:v,issues,next_step:t.input.fidelity==='PROMPT_DRIFT'?'STOP_BATCH_REPAIR_TRANSPORT':t.outcome.status==='generation_failed'?'INVESTIGATE_GENERATION_FAILURE':v.visual==='REJECT'?'REVISE_FAILED_SCENE_ONLY':v.visual==='UNVERIFIED'?'COLLECT_MISSING_EVIDENCE_OR_REVIEW':v.approval==='QUALITY_APPROVED'?'READY_FOR_SEPARATE_USER_PUBLICATION_DECISION':'REQUEST_HUMAN_DECISION',retry:{parent_trial_id:t.id,dataset:t.dataset,case_id:t.case_id,revision_required:true},paid_generation_allowed:false};
+}
+export function calibration(db){
+ const comparisons=[];
+ for(const t of db.trials){
+  const rs=activeReviews(db,t.id);
+  for(const ai of rs.filter(r=>r.evaluator.type==='ai'))for(const human of rs.filter(r=>r.evaluator.type==='human')){
+   const pairs=[];
+   for(const a of ai.checks){const h=human.checks.find(x=>x.criterion_id===a.criterion_id);if(h&&['PASS','REJECT'].includes(a.status)&&['PASS','REJECT'].includes(h.status))pairs.push({criterion_id:a.criterion_id,ai_status:a.status,human_status:h.status,agreement:a.status===h.status,ai_score:a.score,human_score:h.score});}
+   comparisons.push({trial_id:t.id,ai_review:ai.id,human_review:human.id,judge:ai.evaluator,matched_criteria:pairs.length,agreement_count:pairs.filter(x=>x.agreement).length,criterion_comparisons:pairs});
+  }
+ }
+ return {comparisons,notice:'Same-image human/AI agreement only; not validation of judge reliability without sufficient reviewed cases.'};
 }
