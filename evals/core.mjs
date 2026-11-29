@@ -192,7 +192,7 @@ export function validate(db,{pinned=true}={}){
   checkFields(r,['schema_version','id','reference_ids','case_ids','checks','prevention','code_coverage','visual_retest','trial_ids','review_ids'],'new regression');
   ok(r.schema_version===1&&str(r.prevention)&&Array.isArray(r.trial_ids)&&r.trial_ids.length>0&&Array.isArray(r.review_ids)&&r.visual_retest==='PENDING','Invalid regression '+r.id);
   ok(r.trial_ids.every(x=>trials.has(x))&&r.review_ids.every(x=>reviews.has(x)&&r.trial_ids.includes(reviews.get(x).trial_id)),'Unknown regression trial/review');
-  ok(r.trial_ids.some(x=>trials.get(x).input.fidelity==='PROMPT_DRIFT'||trials.get(x).outcome.status==='generation_failed')||r.review_ids.some(x=>reviews.get(x).checks.some(y=>y.status==='REJECT')),'Regression requires observed failure');
+  ok(r.trial_ids.some(x=>drift(trials.get(x))||trials.get(x).outcome.status==='generation_failed')||r.review_ids.some(x=>reviews.get(x).checks.some(y=>y.status==='REJECT')),'Regression requires observed failure');
  }
  for(const retest of unique(db.retests??[],'regression retest').values()){
   checkFields(retest,['schema_version','id','regression_id','trial_id','review_ids','created_at'],'regression retest');
@@ -207,8 +207,13 @@ export function activeReviews(db,trialId){
  const list=db.reviews.filter(x=>x.trial_id===trialId),retired=new Set(list.map(x=>x.supersedes_review_id).filter(Boolean));
  return list.filter(x=>!retired.has(x.id));
 }
+export function submission(t){
+ const sent=t.input.submitted_prompt_sha256;
+ return sent===null?'SUBMISSION_UNKNOWN':sent===t.input.frozen_prompt_sha256?'SUBMISSION_MATCH':'SUBMISSION_DRIFT';
+}
+const drift=t=>t.input.fidelity==='PROMPT_DRIFT'||submission(t)==='SUBMISSION_DRIFT';
 export function verdict(db,t){
- if(t.outcome.status!=='generated')return {visual:"UNVERIFIED",approval:"NOT_APPROVED",transport:t.input.fidelity,reason:"Generation failed"};
+ if(t.outcome.status!=='generated')return {visual:"UNVERIFIED",approval:drift(t)?"BLOCKED":"NOT_APPROVED",transport:t.input.fidelity,submission:submission(t),reason:"Generation failed"};
  const {c,rubric}=getCase(db,t),reviews=activeReviews(db,t.id),missing=[],failed=[];
  for(const cr of rubric.criteria.filter(x=>x.kind==='hard'&&applicable(c,x,t))){
   const checks=reviews.flatMap(r=>r.checks.filter(x=>x.criterion_id===cr.id).map(x=>({type:r.evaluator.type,status:x.status})));
@@ -217,8 +222,8 @@ export function verdict(db,t){
  }
  const human=reviews.filter(x=>x.evaluator.type==='human');
  const visual=failed.length?'REJECT':missing.length?'UNVERIFIED':'PASS';
- const approval=t.input.fidelity==='PROMPT_DRIFT'||visual==='REJECT'||human.some(x=>x.decision==='REJECT')?'BLOCKED':visual==='PASS'&&human.some(x=>x.decision==='APPROVE_QUALITY')?'QUALITY_APPROVED':human.some(x=>x.decision==='ACCEPT_DIRECTION')?'DIRECTION_ONLY':'NOT_APPROVED';
- return {visual,approval,transport:t.input.fidelity,failed,missing};
+ const approval=drift(t)||visual==='REJECT'||human.some(x=>x.decision==='REJECT')?'BLOCKED':visual==='PASS'&&human.some(x=>x.decision==='APPROVE_QUALITY')?'QUALITY_APPROVED':human.some(x=>x.decision==='ACCEPT_DIRECTION')?'DIRECTION_ONLY':'NOT_APPROVED';
+ return {visual,approval,transport:t.input.fidelity,submission:submission(t),failed,missing};
 }
 export function imageDimensions(b){
  if(b.length>=24&&b.subarray(0,8).toString('hex')==='89504e470d0a1a0a'&&b.toString('ascii',12,16)==='IHDR')return {width:b.readUInt32BE(16),height:b.readUInt32BE(20)};
@@ -253,10 +258,10 @@ export function benchmark(db){
   const g=t.generation,key=stable([t.dataset,t.case_id,t.rubric,t.input.frozen_prompt_sha256,g.route,g.harness_commit,g.settings]);
   if(!groups.has(key))groups.set(key,{condition:JSON.parse(key),models:new Map()});
   const models=groups.get(key).models,modelKey=stable([g.provider,g.model,g.model_version]);
-  if(!models.has(modelKey))models.set(modelKey,{generator:JSON.parse(modelKey),attempts:0,generation_failed:0,visual_pass:0,visual_reject:0,visual_unverified:0,direction_only:0,quality_approved:0,transport_drift:0,cost_usd_known_total:0,cost_known_n:0,latency_ms_known_total:0,latency_known_n:0,graders:new Map()});
+  if(!models.has(modelKey))models.set(modelKey,{generator:JSON.parse(modelKey),attempts:0,generation_failed:0,visual_pass:0,visual_reject:0,visual_unverified:0,direction_only:0,quality_approved:0,transport_drift:0,submission_verified:0,effective_prompt_unverified:0,cost_usd_known_total:0,cost_known_n:0,latency_ms_known_total:0,latency_known_n:0,graders:new Map()});
   const m=models.get(modelKey),v=verdict(db,t);m.attempts++;
   m.generation_failed+=Number(t.outcome.status==='generation_failed');
-  m.visual_pass+=Number(v.visual==='PASS');m.visual_reject+=Number(v.visual==='REJECT');m.visual_unverified+=Number(v.visual==='UNVERIFIED');m.direction_only+=Number(v.approval==='DIRECTION_ONLY');m.quality_approved+=Number(v.approval==='QUALITY_APPROVED');m.transport_drift+=Number(v.transport==='PROMPT_DRIFT');
+  m.visual_pass+=Number(v.visual==='PASS');m.visual_reject+=Number(v.visual==='REJECT');m.visual_unverified+=Number(v.visual==='UNVERIFIED');m.direction_only+=Number(v.approval==='DIRECTION_ONLY');m.quality_approved+=Number(v.approval==='QUALITY_APPROVED');m.transport_drift+=Number(drift(t));m.submission_verified+=Number(!drift(t)&&(v.submission==='SUBMISSION_MATCH'||v.transport==='MATCH'));m.effective_prompt_unverified+=Number(v.transport==='PROMPT_UNVERIFIED');
   if(g.cost_usd!==null){m.cost_usd_known_total+=g.cost_usd;m.cost_known_n++;}
   if(g.latency_ms!==null){m.latency_ms_known_total+=g.latency_ms;m.latency_known_n++;}
   for(const [k,reviews] of by){
@@ -276,7 +281,7 @@ export function benchmark(db){
  const output=[...groups.values()].map(g=>{
   const models=[...g.models.values()].map(m=>({...m,graders:[...m.graders.values()].map(a=>({...a,mean_craft:a.craft_scored_trials?a.craft_sum/a.craft_scored_trials:null}))}));
   const sharedHuman=models[0]?.graders.filter(a=>a.evaluator[0]==='human'&&a.hard_unverified===0&&a.reviewed_trials===models[0].attempts).filter(a=>models.every(m=>m.graders.some(b=>stable(b.evaluator)===stable(a.evaluator)&&b.hard_unverified===0&&b.reviewed_trials===m.attempts)))??[];
-  const eligible=models.length>=2&&sharedHuman.length>0&&models.every(m=>m.attempts>=3&&m.attempts===models[0].attempts&&m.visual_unverified===0&&m.transport_drift===0);
+  const eligible=models.length>=2&&sharedHuman.length>0&&models.every(m=>m.attempts>=3&&m.attempts===models[0].attempts&&m.visual_unverified===0&&m.transport_drift===0&&m.submission_verified===m.attempts);
   return {condition:g.condition,models,matched_human_evaluators:sharedHuman.map(x=>x.evaluator),comparison_ready:eligible,warning:eligible?'Descriptive comparison only; not statistical significance. Inspect matched grader coverage.':'Insufficient comparable evaluated attempts or unresolved drift; no ranking.'};
  });
  return {schema_version:1,protocol:'paired-model-comparison-v1',legacy_excluded:db.legacy.length,excluded,groups:output,status:output.length?'DESCRIPTIVE_ONLY':'NO_COMPARABLE_TRIALS'};
@@ -297,7 +302,7 @@ export function reviewTemplate(db,t,type,evaluatorId,model,version,reviewId,crea
 }
 export function feedback(db,t){
  const v=verdict(db,t),issues=activeReviews(db,t.id).flatMap(r=>r.checks.filter(x=>x.status==='REJECT'||x.status==='UNVERIFIED').map(x=>({review_id:r.id,evaluator_type:r.evaluator.type,criterion_id:x.criterion_id,status:x.status,evidence:x.evidence,correction:x.correction})));
- return {trial_id:t.id,case_id:t.case_id,verdict:v,issues,next_step:t.input.fidelity==='PROMPT_DRIFT'?'STOP_BATCH_REPAIR_TRANSPORT':t.outcome.status==='generation_failed'?'INVESTIGATE_GENERATION_FAILURE':v.visual==='REJECT'?'REVISE_FAILED_SCENE_ONLY':v.visual==='UNVERIFIED'?'COLLECT_MISSING_EVIDENCE_OR_REVIEW':v.approval==='QUALITY_APPROVED'?'READY_FOR_SEPARATE_USER_PUBLICATION_DECISION':'REQUEST_HUMAN_DECISION',retry:{parent_trial_id:t.id,dataset:t.dataset,case_id:t.case_id,revision_required:true},paid_generation_allowed:false};
+ return {trial_id:t.id,case_id:t.case_id,verdict:v,issues,next_step:drift(t)?'STOP_BATCH_REPAIR_TRANSPORT':t.outcome.status==='generation_failed'?'INVESTIGATE_GENERATION_FAILURE':v.visual==='REJECT'?'REVISE_FAILED_SCENE_ONLY':v.visual==='UNVERIFIED'?'COLLECT_MISSING_EVIDENCE_OR_REVIEW':v.approval==='QUALITY_APPROVED'?'READY_FOR_SEPARATE_USER_PUBLICATION_DECISION':'REQUEST_HUMAN_DECISION',retry:{parent_trial_id:t.id,dataset:t.dataset,case_id:t.case_id,revision_required:true},paid_generation_allowed:false};
 }
 export function calibration(db){
  const comparisons=[];
@@ -324,7 +329,7 @@ export function regressionReport(db){
    return {criterion_id:id,status};
   });
   const needsTransport=['R001-prompt-collage','R002-empty-stage-device'].includes(reg.id);
-  const status=t.input.fidelity==='PROMPT_DRIFT'||checks.some(x=>x.status==='REJECT')?'REJECT':t.outcome.status!=='generated'||(needsTransport&&t.input.fidelity!=='MATCH')||checks.some(x=>x.status==='UNVERIFIED')||!checks.some(x=>x.status==='PASS')?'UNVERIFIED':'PASS';
-  return {id:r.id,trial_id:t.id,created_at:r.created_at,checks,transport:t.input.fidelity,status};
+  const status=drift(t)||checks.some(x=>x.status==='REJECT')?'REJECT':t.outcome.status!=='generated'||(needsTransport&&t.input.fidelity!=='MATCH')||checks.some(x=>x.status==='UNVERIFIED')||!checks.some(x=>x.status==='PASS')?'UNVERIFIED':'PASS';
+  return {id:r.id,trial_id:t.id,created_at:r.created_at,checks,transport:t.input.fidelity,submission:submission(t),status};
  })}));
 }

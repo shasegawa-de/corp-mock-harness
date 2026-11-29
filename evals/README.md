@@ -82,3 +82,6 @@ Evals自体は外部通信・課金なし。生成もAI judge APIも別途明示
 {"schema_version":1,"id":"retest-001","regression_id":"R006-repeat-axis-count","trial_id":"trial-003","review_ids":["review-003-human"],"created_at":"2026-11-30T04:30:00Z"}
 ```
 `node evals/cli.mjs add-retest FILE.json` / `node evals/cli.mjs regression-report`。AIだけのPASSでは回帰解消としない。R001/R002はプロンプト伝達もMATCHが必要。既存コードCIが通っても画像回帰PASSとはしない。評価時の採用記録はその時点の判定に固定し、後から追加されたレビューで過去の記録自体を改ざんしない。
+
+### 送信経路と比較可能性の補足
+送信プロンプトのhash一致（SUBMISSION_MATCH）とモデル内部の実効プロンプト一致（MATCH）は独立した状態とする。既知の送信hash不一致は実効プロンプトが不明でもバッチ停止・公開ブロック。モデル比較のcomparison_readyには各試行の送信hash一致または観測した実効プロンプト一致が必要。内部実効プロンプト不明件数は別掲する。この比較は固定した外部要求に対する生成システムの比較であり、モデル内部の機構を分離した証明ではない。

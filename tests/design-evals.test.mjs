@@ -117,3 +117,13 @@ test('regression retest is a separate new trial, derived from specific review ev
  assert.equal(regressionReport(aiOnly).find(x=>x.regression_id===retest.regression_id).retests[0].status,'UNVERIFIED');
  assert.throws(()=>validate({...data,retests:[{...retest,review_ids:['no-such-review']}]},{pinned:false}),/linked reviews/);
 });
+
+test('known submitted prompt hash mismatch blocks even when the effective prompt is unknown',()=>{
+ const t=trial();t.input.submitted_prompt_sha256=sha256('different submitted text');
+ const h=human(t),code=measure(db,t,image(),'code-drift',after);
+ const data=withRecords([t],[h,code]);
+ assert.equal(verdict(data,t).submission,'SUBMISSION_DRIFT');
+ assert.equal(verdict(data,t).approval,'BLOCKED');
+ assert.equal(feedback(data,t).next_step,'STOP_BATCH_REPAIR_TRANSPORT');
+ const b=benchmark(data).groups[0].models[0];assert.equal(b.transport_drift,1);assert.equal(b.submission_verified,0);
+});

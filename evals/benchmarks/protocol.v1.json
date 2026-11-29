@@ -32,6 +32,7 @@
     "Report coverage and unknowns; exclude legacy observations and unknown model/version from model rankings.",
     "Minimum 3 trials is a provisional reporting threshold, not statistical significance or proof of superiority.",
     "No generation or paid evaluation without explicit authorization.",
-    "comparison_ready requires at least two generators, balanced attempts, no unknown visual grades or drift, and minimum count; compare aesthetic scores only for matching grader identity/version and covered cases. No automatic ranking."
+    "comparison_ready requires at least two generators, balanced attempts, no unknown visual grades or drift, and minimum count; compare aesthetic scores only for matching grader identity/version and covered cases. No automatic ranking.",
+    "Comparison readiness requires an observed matching submitted hash or effective prompt for every trial; known submission mismatch blocks the batch and is counted as transport drift. Report effective-prompt unknown counts separately."
   ]
 }
